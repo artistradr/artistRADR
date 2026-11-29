@@ -1,31 +1,35 @@
 // Spotlight pricing (USD). Edit here only — the page reads everything from this file.
+// Every package includes a RADR Curated Playlist placement.
 export const PACKAGES = [
   {
-    id: "submit",
-    name: "Spotlight Submission",
-    price: 100,
+    id: "blip",
+    name: "RADR Blip",
+    price: 50,
     tag: null,
-    offers: ["Reviewed by the RADR team for a Spotlight feature"],
+    offers: ["Web post", "1 Instagram post", "RADR Curated Playlist"],
   },
   {
-    id: "platinum",
-    name: "Platinum",
-    price: 250,
+    id: "sweep",
+    name: "RADR Sweep",
+    price: 200,
     tag: null,
-    offers: ["Web post", "3 Instagram posts", "YouTube Short"],
+    offers: ["Web post", "3 Instagram posts", "YouTube Short", "RADR Curated Playlist"],
   },
   {
-    id: "diamond",
-    name: "Diamond",
-    price: 600,
+    id: "beacon",
+    name: "RADR Beacon",
+    price: 500,
     tag: "Best value",
     offers: [
       "Web post & feature interview",
       "5 Instagram posts",
       "YouTube post",
       "YouTube Shorts",
+      "RADR Curated Playlist",
     ],
   },
 ];
+
+export const DEFAULT_PACKAGE_ID = PACKAGES[0].id;
 
 export const getPackage = (id) => PACKAGES.find((p) => p.id === id) || PACKAGES[0];
