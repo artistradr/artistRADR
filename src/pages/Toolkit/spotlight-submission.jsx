@@ -5,6 +5,7 @@ import { useAuthGate } from "context/AuthGateContext";
 import Navbar from "layouts/Navbar";
 import Footer from "layouts/Footer";
 import routes from "routes";
+import { PACKAGES, getPackage } from "./spotlight-packages";
 
 const EMPTY = {
   artistName: "", email: "", featuredTrackUrl: "", bio: "",
@@ -44,15 +45,42 @@ function Field({ label, hint, children }) {
   );
 }
 
+function PackagePicker({ value, onChange }) {
+  return (
+    <div style={{ marginBottom: "22px" }}>
+      <span className="sp-label">Choose your Spotlight</span>
+      <div className="sp-pkgs">
+        {PACKAGES.map((p) => (
+          <button
+            key={p.id}
+            type="button"
+            className={`sp-pkg${value === p.id ? " active" : ""}`}
+            onClick={() => onChange(p.id)}
+          >
+            {p.tag && <span className="sp-pkg-tag">{p.tag}</span>}
+            <span className="sp-pkg-name">{p.name}</span>
+            <span className="sp-pkg-price">${p.price}</span>
+            <ul className="sp-pkg-list">
+              {p.offers.map((o) => <li key={o}>{o}</li>)}
+            </ul>
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export default function SpotlightSubmissionPage() {
   const { user, loading: authLoading } = useSupabaseAuth();
   const { requireAuth } = useAuthGate();
   const [form, setForm] = useState(EMPTY);
+  const [plan, setPlan] = useState("submit");
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState(null);
   const [mine, setMine] = useState([]);
 
+  const pkg = getPackage(plan);
   const isGuest = !authLoading && !user;
   const set = (k) => (e) => setForm((p) => ({ ...p, [k]: e.target.value }));
 
@@ -74,12 +102,12 @@ export default function SpotlightSubmissionPage() {
 
   const openAuth = (mode) =>
     requireAuth(null, {
-      title: "Spotlight Consideration",
-      description: "Create a free RADR account or sign in to be considered for the RADR Spotlight.",
+      title: "Spotlight",
+      description: "Create a free RADR account or sign in to submit for the RADR Spotlight.",
       benefits: [
-        "Be considered for the RADR Spotlight playlist and feature",
+        "Get featured with the RADR Spotlight",
         "Track the status of your submission",
-        "Free — no credit card needed",
+        "Free account — pay only for the Spotlight you choose",
       ],
       defaultMode: mode,
     });
@@ -90,6 +118,8 @@ export default function SpotlightSubmissionPage() {
     setError(null);
     setSubmitting(true);
     const clean = (v) => (v.trim() ? v.trim() : null);
+    // The chosen package travels in `notes` until a dedicated column exists.
+    const planNote = `[Package: ${pkg.name} - $${pkg.price}]`;
     const { error: err } = await supabase.from("spotlight_submissions").insert({
       user_id: user.id,
       artist_name: form.artistName.trim(),
@@ -99,7 +129,7 @@ export default function SpotlightSubmissionPage() {
       instagram_url: clean(form.instagramUrl),
       photo_url: clean(form.photoUrl),
       other_links: clean(form.otherLinks),
-      notes: clean(form.notes),
+      notes: `${planNote} ${form.notes.trim()}`.trim(),
     });
     setSubmitting(false);
     if (err) {
@@ -130,7 +160,14 @@ export default function SpotlightSubmissionPage() {
         .sp-btn.ghost { background:transparent; color:#555; border:0.5px solid rgba(0,0,0,0.12); }
         .sp-side-title { font-family:var(--font-display); font-size:0.8rem; font-weight:700; text-transform:uppercase; letter-spacing:1px; color:#111; margin-bottom:8px; }
         .sp-side-text { font-size:13px; color:#888; font-weight:300; line-height:1.65; margin:0; }
-        @media (max-width:900px) { .sp-body { grid-template-columns:1fr; gap:28px; } .sp-card { padding:24px 20px; } }
+        .sp-pkgs { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+        .sp-pkg { position:relative; text-align:left; background:#f7f6f3; border:1px solid rgba(0,0,0,0.1); border-radius:14px; padding:16px 14px; cursor:pointer; font-family:var(--font-body); }
+        .sp-pkg.active { border-color:#D94F2B; background:rgba(217,79,43,0.05); }
+        .sp-pkg-tag { position:absolute; top:-9px; right:10px; background:#D94F2B; color:white; font-size:9px; font-weight:700; letter-spacing:0.6px; text-transform:uppercase; padding:3px 8px; border-radius:20px; }
+        .sp-pkg-name { display:block; font-size:11px; font-weight:700; letter-spacing:0.8px; text-transform:uppercase; color:#111; }
+        .sp-pkg-price { display:block; font-family:var(--font-display); font-size:1.7rem; font-weight:800; color:#111; margin:4px 0 8px; }
+        .sp-pkg-list { margin:0; padding-left:16px; font-size:12px; color:#666; line-height:1.55; }
+        @media (max-width:900px) { .sp-body { grid-template-columns:1fr; gap:28px; } .sp-card { padding:24px 20px; } .sp-pkgs { grid-template-columns:1fr; } }
       `}</style>
 
       <div className="sp-page">
@@ -142,10 +179,10 @@ export default function SpotlightSubmissionPage() {
               Artist RADR · Spotlight
             </div>
             <h1 style={{ fontFamily: "var(--font-display)", fontSize: "clamp(2.2rem,6vw,4.2rem)", fontWeight: 800, textTransform: "uppercase", letterSpacing: "2px", lineHeight: 1, color: "#111", margin: "0 0 14px" }}>
-              Submit For<br />Spotlight Consideration
+              Get Your<br />RADR Spotlight
             </h1>
             <p style={{ fontSize: "14px", color: "#888", fontWeight: 300, lineHeight: 1.7, margin: 0, maxWidth: "560px" }}>
-              Tell us about you and your best track. Our team reviews every Spotlight submission personally.
+              Submit for a Spotlight for $100, or step up to a Platinum or Diamond package for full feature coverage.
             </p>
           </div>
         </div>
@@ -156,7 +193,7 @@ export default function SpotlightSubmissionPage() {
               <div style={{ textAlign: "center", padding: "12px 0" }}>
                 <div style={{ fontFamily: "var(--font-display)", fontSize: "1.1rem", fontWeight: 800, textTransform: "uppercase", letterSpacing: "1px", color: "#111", marginBottom: "10px" }}>Members only</div>
                 <p style={{ fontSize: "14px", color: "#777", fontWeight: 300, lineHeight: 1.7, maxWidth: "360px", margin: "0 auto 24px" }}>
-                  Create a free RADR account or sign in to submit for Spotlight consideration.
+                  Create a free RADR account or sign in to submit for a Spotlight.
                 </p>
                 <div style={{ display: "flex", flexDirection: "column", gap: "10px", maxWidth: "320px", margin: "0 auto" }}>
                   <button className="sp-btn" onClick={() => openAuth("register")}>Create Free Account</button>
@@ -167,12 +204,13 @@ export default function SpotlightSubmissionPage() {
               <div style={{ textAlign: "center", padding: "12px 0" }}>
                 <div style={{ fontFamily: "var(--font-display)", fontSize: "1.1rem", fontWeight: 800, textTransform: "uppercase", letterSpacing: "1px", color: "#111", marginBottom: "10px" }}>Submission received</div>
                 <p style={{ fontSize: "14px", color: "#777", fontWeight: 300, lineHeight: 1.7, maxWidth: "380px", margin: "0 auto 24px" }}>
-                  Thanks. Our team will review your Spotlight submission and get back to you by email.
+                  Thanks. Your {pkg.name} (${pkg.price}) submission is in. We will email you with payment details and next steps.
                 </p>
                 <button className="sp-btn ghost" style={{ maxWidth: "260px" }} onClick={startAnother}>Submit another artist</button>
               </div>
             ) : (
               <>
+                <PackagePicker value={plan} onChange={setPlan} />
                 <Field label="Artist name *">
                   <input className="sp-input" value={form.artistName} onChange={set("artistName")} maxLength={120} placeholder="Your artist name" />
                 </Field>
@@ -201,7 +239,7 @@ export default function SpotlightSubmissionPage() {
                   <div style={{ background: "#fef2f2", border: "0.5px solid #fecaca", borderRadius: "10px", padding: "12px 16px", fontSize: "12px", color: "#dc2626", margin: "4px 0 14px", lineHeight: 1.6 }}>{error}</div>
                 )}
                 <button className="sp-btn" onClick={handleSubmit} disabled={submitting}>
-                  {submitting ? "Submitting…" : "Submit For Spotlight →"}
+                  {submitting ? "Submitting…" : `Submit ${pkg.name} · $${pkg.price} →`}
                 </button>
               </>
             )}
@@ -210,7 +248,7 @@ export default function SpotlightSubmissionPage() {
           <div>
             <div className="sp-card" style={{ padding: "24px", marginBottom: "16px" }}>
               <div className="sp-side-title">What happens next</div>
-              <p className="sp-side-text">Our team reviews each submission and replies by email. Being considered is not a guarantee of a feature.</p>
+              <p className="sp-side-text">Our team reviews each submission and replies by email with payment details. Your Spotlight starts once payment is confirmed.</p>
             </div>
             {user && mine.length > 0 && (
               <div className="sp-card" style={{ padding: "24px" }}>
