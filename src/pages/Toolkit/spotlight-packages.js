@@ -13,7 +13,13 @@ export const PACKAGES = [
     name: "RADR Sweep",
     price: 200,
     tag: null,
-    offers: ["Web post", "3 Instagram posts", "YouTube Short", "RADR Curated Playlist"],
+    offers: [
+      "Web post",
+      "3 Instagram posts",
+      "YouTube Short",
+      "RADR Performance",
+      "RADR Curated Playlist",
+    ],
   },
   {
     id: "beacon",
@@ -25,6 +31,7 @@ export const PACKAGES = [
       "5 Instagram posts",
       "YouTube post",
       "YouTube Shorts",
+      "RADR Performance",
       "RADR Curated Playlist",
     ],
   },
