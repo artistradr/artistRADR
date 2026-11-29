@@ -6,7 +6,8 @@ import Navbar from "layouts/Navbar";
 import Footer from "layouts/Footer";
 import routes from "routes";
 import StageHeader from "pages/Auth/StageHeader";
-import "pages/Auth/AuthLayout.css";
+import "pages/Auth/AuthLayout.css"; // step dots and back arrow (the sign-up step style)
+import { PACKAGES } from "./spotlight-packages";
 import { PlanStep, DetailsStep, PayStep } from "./spotlight-steps";
 import {
   EMPTY, validate, hasProgress, loadDraft, saveDraft,
@@ -156,32 +157,33 @@ export default function SpotlightSubmissionPage() {
     setForm({ ...EMPTY, email: user?.email || "" });
   };
 
-  let body;
+  let card;
   if (isGuest) {
-    body = (
-      <div className="auth-stage">
-        <h1 className="auth-modal-title">Get your Spotlight</h1>
-        <p className="auth-modal-text">Create a free RADR account or sign in to pick a package. Your progress is saved as you go.</p>
-        <button className="auth-btn" onClick={() => openAuth("register")}>Create Free Account</button>
-        <div className="auth-divider"><span>or</span></div>
-        <button className="auth-btn" style={{ background: "#fff", color: "#111", border: "1px solid rgba(0,0,0,0.18)" }} onClick={() => openAuth("signin")}>Sign In</button>
+    card = (
+      <div className="sp-center">
+        <div className="sp-step-title">Members only</div>
+        <p className="sp-step-text">Create a free RADR account or sign in to pick a package. Your progress is saved as you go.</p>
+        <div style={{ display: "flex", flexDirection: "column", gap: "10px", maxWidth: "320px", margin: "0 auto" }}>
+          <button className="sp-btn" onClick={() => openAuth("register")}>Create Free Account</button>
+          <button className="sp-btn ghost" onClick={() => openAuth("signin")}>Sign In</button>
+        </div>
       </div>
     );
   } else if (result) {
     const [title, text] = RESULTS[result] || RESULTS.pending;
-    body = (
-      <div className="auth-stage">
-        <h1 className="auth-modal-title">{title}</h1>
-        <p className="auth-modal-text">{text}</p>
-        {result === "paid" && <button className="auth-btn" onClick={startOver}>Submit another artist</button>}
-        {result === "pending" && <button className="auth-btn" onClick={() => check(reference)}>Check again</button>}
-        {result === "failed" && <button className="auth-btn" onClick={() => setResult(null)}>Try again</button>}
+    card = (
+      <div className="sp-center">
+        <div className="sp-step-title">{title}</div>
+        <p className="sp-step-text">{text}</p>
+        {result === "paid" && <button className="sp-btn ghost" style={{ maxWidth: "260px" }} onClick={startOver}>Submit another artist</button>}
+        {result === "pending" && <button className="sp-btn ghost" style={{ maxWidth: "260px" }} onClick={() => check(reference)}>Check again</button>}
+        {result === "failed" && <button className="sp-btn" style={{ maxWidth: "260px" }} onClick={() => setResult(null)}>Try again</button>}
       </div>
     );
   } else if (!ready) {
-    body = <p className="auth-modal-text">Loading…</p>;
+    card = <p className="sp-step-text" style={{ margin: 0 }}>Loading…</p>;
   } else {
-    body = (
+    card = (
       <>
         <StageHeader step={step} total={3} onBack={() => go(step - 1)} disabled={busy} />
         <div className="sp-saved" aria-live="polite">{saved ? "Draft saved" : ""}</div>
@@ -193,27 +195,51 @@ export default function SpotlightSubmissionPage() {
   }
 
   return (
-    <div className="auth-page">
+    <div className="sp-page">
       <Navbar routes={routes} action={{ type: "internal", route: "/submit-spotlight", label: "Get Featured" }} />
-      <main className="auth-main" style={{ justifyContent: "flex-start" }}>
-        <div className="sp-flow">
-          {body}
-          {user && !result && mine.length > 0 && (
-            <div className="sp-recent">
-              <div className="sp-recent-title">Your submissions</div>
+
+      <div className="sp-wrap" style={{ paddingTop: "110px" }}>
+        <div style={{ borderBottom: "0.5px solid rgba(0,0,0,0.1)", paddingBottom: "28px", marginBottom: "40px" }}>
+          <div style={{ fontSize: "10px", fontWeight: 600, letterSpacing: "3px", textTransform: "uppercase", color: "#D94F2B", marginBottom: "8px" }}>
+            Artist RADR · Spotlight
+          </div>
+          <h1 style={{ fontFamily: "var(--font-display)", fontSize: "clamp(2.2rem,6vw,4.2rem)", fontWeight: 800, textTransform: "uppercase", letterSpacing: "2px", lineHeight: 1, color: "#111", margin: "0 0 14px" }}>
+            Get Your<br />RADR Spotlight
+          </h1>
+          <p style={{ fontSize: "14px", color: "#888", fontWeight: 300, lineHeight: 1.7, margin: 0, maxWidth: "560px" }}>
+            Pick a package, from a ${PACKAGES[0].price} Blip to the full ${PACKAGES[PACKAGES.length - 1].price} Beacon. Every package includes a RADR Curated Playlist placement.
+          </p>
+        </div>
+      </div>
+
+      <div className="sp-wrap sp-body">
+        <div className="sp-card">{card}</div>
+
+        <div>
+          <div className="sp-card" style={{ padding: "24px", marginBottom: "16px" }}>
+            <div className="sp-side-title">What happens next</div>
+            <p className="sp-side-text">Pick a package, add your details and pay securely. Your progress is saved as you go. Once payment is confirmed, our team reviews your submission and replies by email.</p>
+          </div>
+          {user && mine.length > 0 && (
+            <div className="sp-card" style={{ padding: "24px" }}>
+              <div className="sp-side-title">Your submissions</div>
               {mine.map((s) => {
                 const [label, color] = STATUS[s.status] || [s.status, "#555"];
                 return (
-                  <div key={s.id} className="sp-recent-row">
-                    <span style={{ fontWeight: 600, color: "#111" }}>{s.artist_name}</span>
-                    <span style={{ color, fontWeight: 700 }}>{label}</span>
+                  <div key={s.id} style={{ display: "flex", justifyContent: "space-between", gap: "12px", padding: "10px 0", borderTop: "0.5px solid rgba(0,0,0,0.06)", fontSize: "13px" }}>
+                    <div style={{ minWidth: 0 }}>
+                      <div style={{ color: "#111", fontWeight: 600, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{s.artist_name}</div>
+                      <div style={{ color: "#aaa", fontSize: "11px" }}>{new Date(s.submitted_at).toLocaleDateString()}</div>
+                    </div>
+                    <span style={{ color, fontSize: "11px", fontWeight: 700, whiteSpace: "nowrap" }}>{label}</span>
                   </div>
                 );
               })}
             </div>
           )}
         </div>
-      </main>
+      </div>
+
       <Footer />
     </div>
   );
