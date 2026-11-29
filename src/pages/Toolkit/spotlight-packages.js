@@ -1,4 +1,5 @@
 // Spotlight pricing (USD). Edit here only — the page reads everything from this file.
+// Keep the prices in step with PRICES_USD in supabase/functions/paystack-spotlight/index.ts.
 // Every package includes a RADR Curated Playlist placement.
 export const PACKAGES = [
   {
@@ -13,13 +14,7 @@ export const PACKAGES = [
     name: "RADR Sweep",
     price: 200,
     tag: null,
-    offers: [
-      "Web post",
-      "3 Instagram posts",
-      "YouTube Short",
-      "RADR Performance",
-      "RADR Curated Playlist",
-    ],
+    offers: ["Web post", "3 Instagram posts", "YouTube Short", "RADR Curated Playlist"],
   },
   {
     id: "beacon",
