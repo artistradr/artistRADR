@@ -5,7 +5,7 @@ import { useAuthGate } from "context/AuthGateContext";
 import Navbar from "layouts/Navbar";
 import Footer from "layouts/Footer";
 import routes from "routes";
-import { PACKAGES, getPackage } from "./spotlight-packages";
+import { PACKAGES, DEFAULT_PACKAGE_ID, getPackage } from "./spotlight-packages";
 
 const EMPTY = {
   artistName: "", email: "", featuredTrackUrl: "", bio: "",
@@ -48,7 +48,7 @@ function Field({ label, hint, children }) {
 function PackagePicker({ value, onChange }) {
   return (
     <div style={{ marginBottom: "22px" }}>
-      <span className="sp-label">Choose your Spotlight</span>
+      <span className="sp-label">Choose your package</span>
       <div className="sp-pkgs">
         {PACKAGES.map((p) => (
           <button
@@ -74,7 +74,7 @@ export default function SpotlightSubmissionPage() {
   const { user, loading: authLoading } = useSupabaseAuth();
   const { requireAuth } = useAuthGate();
   const [form, setForm] = useState(EMPTY);
-  const [plan, setPlan] = useState("submit");
+  const [plan, setPlan] = useState(DEFAULT_PACKAGE_ID);
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState(null);
@@ -107,7 +107,7 @@ export default function SpotlightSubmissionPage() {
       benefits: [
         "Get featured with the RADR Spotlight",
         "Track the status of your submission",
-        "Free account — pay only for the Spotlight you choose",
+        "Free account — pay only for the package you choose",
       ],
       defaultMode: mode,
     });
@@ -182,7 +182,7 @@ export default function SpotlightSubmissionPage() {
               Get Your<br />RADR Spotlight
             </h1>
             <p style={{ fontSize: "14px", color: "#888", fontWeight: 300, lineHeight: 1.7, margin: 0, maxWidth: "560px" }}>
-              Submit for a Spotlight for $100, or step up to a Platinum or Diamond package for full feature coverage.
+              Pick a package, from a ${PACKAGES[0].price} Blip to the full ${PACKAGES[PACKAGES.length - 1].price} Beacon. Every package includes a RADR Curated Playlist placement.
             </p>
           </div>
         </div>
@@ -248,7 +248,7 @@ export default function SpotlightSubmissionPage() {
           <div>
             <div className="sp-card" style={{ padding: "24px", marginBottom: "16px" }}>
               <div className="sp-side-title">What happens next</div>
-              <p className="sp-side-text">Our team reviews each submission and replies by email with payment details. Your Spotlight starts once payment is confirmed.</p>
+              <p className="sp-side-text">Our team reviews each submission and replies by email with payment details. Your package starts once payment is confirmed.</p>
             </div>
             {user && mine.length > 0 && (
               <div className="sp-card" style={{ padding: "24px" }}>
