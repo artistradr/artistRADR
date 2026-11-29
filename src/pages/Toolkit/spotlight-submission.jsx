@@ -7,7 +7,7 @@ import Footer from "layouts/Footer";
 import routes from "routes";
 import StageHeader from "pages/Auth/StageHeader";
 import "pages/Auth/AuthLayout.css"; // step dots and back arrow (the sign-up step style)
-import { PACKAGES } from "./spotlight-packages";
+import SpotlightMasthead from "./SpotlightMasthead";
 import { PlanStep, DetailsStep, PayStep } from "./spotlight-steps";
 import {
   EMPTY, validate, hasProgress, loadDraft, saveDraft,
@@ -198,19 +198,7 @@ export default function SpotlightSubmissionPage() {
     <div className="sp-page">
       <Navbar routes={routes} action={{ type: "internal", route: "/submit-spotlight", label: "Get Featured" }} />
 
-      <div className="sp-wrap" style={{ paddingTop: "110px" }}>
-        <div style={{ borderBottom: "0.5px solid rgba(0,0,0,0.1)", paddingBottom: "28px", marginBottom: "40px" }}>
-          <div style={{ fontSize: "10px", fontWeight: 600, letterSpacing: "3px", textTransform: "uppercase", color: "#D94F2B", marginBottom: "8px" }}>
-            Artist RADR · Spotlight
-          </div>
-          <h1 style={{ fontFamily: "var(--font-display)", fontSize: "clamp(2.2rem,6vw,4.2rem)", fontWeight: 800, textTransform: "uppercase", letterSpacing: "2px", lineHeight: 1, color: "#111", margin: "0 0 14px" }}>
-            Get Your<br />RADR Spotlight
-          </h1>
-          <p style={{ fontSize: "14px", color: "#888", fontWeight: 300, lineHeight: 1.7, margin: 0, maxWidth: "560px" }}>
-            Pick a package, from a ${PACKAGES[0].price} Blip to the full ${PACKAGES[PACKAGES.length - 1].price} Beacon. Every package includes a RADR Curated Playlist placement.
-          </p>
-        </div>
-      </div>
+      <SpotlightMasthead step={step} total={3} done={result === "paid"} />
 
       <div className="sp-wrap sp-body">
         <div className="sp-card">{card}</div>
