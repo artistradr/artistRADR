@@ -1,0 +1,125 @@
+/* ═══════════════════════════════════════════════════════════
+   Artist RADR design system (rs-*)
+   The one place for page layout, type, cards, forms, buttons and the step indicator.
+   Loaded once in main.jsx. React pieces live in src/components/radr/.
+   Pages use these classes instead of hardcoding colours, sizes or widths.
+   ═══════════════════════════════════════════════════════════ */
+
+:root {
+  /* Type. Matches the live site (DM Sans, loaded in main.jsx). To change the brand font, change it here. */
+  --rs-font-display: "DM Sans", "Helvetica Neue", Arial, sans-serif;
+  --rs-font-body: "DM Sans", "Helvetica Neue", Arial, sans-serif;
+
+  /* Colour */
+  --rs-red: #D94F2B;
+  --rs-red-soft: rgba(217, 79, 43, 0.1);
+  --rs-cyan: #4DD9D0;
+  --rs-green: #22c55e;
+  --rs-green-dark: #15803d;
+  --rs-ink: #111;
+  --rs-text: #555;
+  --rs-muted: #777;
+  --rs-soft: #888;
+  --rs-faint: #aaa;
+  --rs-bg: #f7f6f3;
+  --rs-card: #fff;
+  --rs-line: rgba(0, 0, 0, 0.08);
+  --rs-line-soft: rgba(0, 0, 0, 0.06);
+  --rs-line-strong: rgba(0, 0, 0, 0.14);
+
+  /* Shape and layout */
+  --rs-radius-card: 20px;
+  --rs-radius-md: 12px;
+  --rs-max: 1180px;
+  --rs-gutter: 1.5rem;
+  --rs-aside: 400px;
+  --rs-gap: 60px;
+}
+
+@keyframes rs-fade-up { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+
+/* ── Page ───────────────────────────────────────────────── */
+.rs-page { position: relative; display: flex; flex-direction: column; min-height: 100vh; background: var(--rs-bg); font-family: var(--rs-font-body); animation: rs-fade-up 400ms ease both; }
+.rs-wrap { max-width: var(--rs-max); margin: 0 auto; padding: 0 var(--rs-gutter); }
+.rs-body { display: grid; grid-template-columns: 1fr var(--rs-aside); gap: var(--rs-gap); align-items: start; padding-bottom: 100px; }
+@media (max-width: 900px) { .rs-body { grid-template-columns: 1fr; gap: 40px; } }
+
+/* ── Masthead: title left; description, stepper and percentage right ── */
+.rs-masthead { max-width: var(--rs-max); margin: 0 auto; padding: 110px var(--rs-gutter) 0; }
+.rs-masthead-inner { margin-bottom: 40px; padding-bottom: 28px; border-bottom: 0.5px solid rgba(0, 0, 0, 0.1); }
+.rs-masthead-row { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px; }
+.rs-eyebrow { margin-bottom: 8px; font-size: 10px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: var(--rs-red); }
+.rs-title { margin: 0; font-family: var(--rs-font-display); font-size: clamp(2.8rem, 6vw, 4.5rem); font-weight: 800; letter-spacing: 2px; line-height: 1; text-transform: uppercase; color: var(--rs-ink); }
+.rs-lede-wrap { max-width: 320px; }
+.rs-lede { margin: 0 0 16px; font-size: 14px; font-weight: 300; line-height: 1.7; color: var(--rs-soft); }
+.rs-progress { display: flex; align-items: center; justify-content: space-between; max-width: 280px; }
+.rs-pct { font-size: 12px; font-weight: 800; color: var(--rs-red); }
+.rs-pct--done { color: var(--rs-green); }
+
+/* ── Step indicator (the sign-up dots) ──────────────────── */
+.rs-dots { display: flex; gap: 6px; }
+.rs-dot { width: 6px; height: 6px; border-radius: 100px; background: rgba(0, 0, 0, 0.14); transition: width 0.2s, background 0.2s; }
+.rs-dot--done { background: rgba(217, 79, 43, 0.45); }
+.rs-dot--on { width: 20px; background: var(--rs-red); }
+@media (prefers-reduced-motion: reduce) { .rs-dot { transition: none; } .rs-page, .rs-stage { animation: none; } }
+
+/* ── Cards ──────────────────────────────────────────────── */
+.rs-card { padding: 32px; border: 0.5px solid var(--rs-line); border-radius: var(--rs-radius-card); background: var(--rs-card); }
+.rs-card--tight { padding: 24px; }
+.rs-card--stacked { margin-top: 16px; }
+@media (max-width: 900px) { .rs-card { padding: 24px 20px; } }
+
+.rs-h2 { margin: 0 0 8px; font-family: var(--rs-font-display); font-size: 1.1rem; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: var(--rs-ink); }
+.rs-p { margin: 0 0 22px; font-size: 14px; font-weight: 300; line-height: 1.7; color: var(--rs-muted); }
+.rs-center { padding: 12px 0; text-align: center; }
+.rs-center .rs-p { max-width: 380px; margin-left: auto; margin-right: auto; }
+.rs-stage { animation: rs-fade-up 250ms ease both; }
+
+/* ── "How it works" note above the main card ────────────── */
+.rs-note { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 24px; padding: 18px 22px; border: 0.5px solid rgba(0, 0, 0, 0.07); border-radius: 14px; background: var(--rs-card); }
+.rs-note-icon { display: flex; align-items: center; justify-content: center; flex-shrink: 0; width: 34px; height: 34px; border-radius: 10px; background: var(--rs-ink); }
+.rs-note-title { margin-bottom: 4px; font-family: var(--rs-font-display); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; color: var(--rs-ink); }
+.rs-note-text { margin: 0; font-size: 13px; font-weight: 300; line-height: 1.65; color: var(--rs-muted); }
+.rs-note-text strong { font-weight: 600; color: var(--rs-text); }
+
+/* ── Side column: "What happens next" step list ─────────── */
+.rs-aside--sticky { position: sticky; top: 100px; }
+.rs-panel-title { margin-bottom: 6px; font-family: var(--rs-font-display); font-size: 0.8rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--rs-ink); }
+.rs-panel-intro { margin: 0 0 24px; font-size: 13px; font-weight: 300; line-height: 1.65; color: var(--rs-soft); }
+.rs-step { display: flex; align-items: flex-start; gap: 14px; padding: 14px 0; border-bottom: 0.5px solid var(--rs-line-soft); }
+.rs-step:last-child { padding-bottom: 0; border-bottom: none; }
+.rs-step-dot { flex-shrink: 0; width: 8px; height: 8px; margin-top: 6px; border-radius: 50%; background: #ddd; }
+.rs-step-main { flex: 1; min-width: 0; }
+.rs-step-head { display: flex; align-items: center; gap: 8px; margin-bottom: 3px; }
+.rs-step-label { font-family: var(--rs-font-display); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; color: #bbb; }
+.rs-step-state { margin-left: auto; font-size: 10px; font-weight: 600; }
+.rs-step-text { font-size: 12px; font-weight: 300; color: var(--rs-faint); }
+.rs-steps + .rs-mini { margin-top: 24px; }
+.rs-mini { margin-top: 16px; padding: 16px; border: 0.5px solid var(--rs-line-soft); border-radius: var(--rs-radius-md); background: var(--rs-bg); }
+.rs-mini-title { margin-bottom: 8px; font-family: var(--rs-font-display); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; color: var(--rs-ink); }
+.rs-mini-text { margin: 0; font-size: 12px; font-weight: 300; line-height: 1.65; color: var(--rs-soft); }
+.rs-mini-text strong { font-weight: 600; color: var(--rs-text); }
+.rs-user { display: flex; align-items: center; gap: 10px; margin-top: 16px; padding: 12px 16px; border: 0.5px solid rgba(34, 197, 94, 0.2); border-radius: var(--rs-radius-md); background: rgba(34, 197, 94, 0.06); }
+.rs-user-dot { flex-shrink: 0; width: 8px; height: 8px; border-radius: 50%; background: var(--rs-green); }
+.rs-user-name { overflow: hidden; min-width: 0; font-size: 12px; font-weight: 500; color: var(--rs-green-dark); text-overflow: ellipsis; white-space: nowrap; }
+
+/* ── Forms and buttons ──────────────────────────────────── */
+.rs-field { display: block; margin-bottom: 14px; }
+.rs-label { display: block; margin-bottom: 6px; font-size: 11px; font-weight: 600; letter-spacing: 0.8px; text-transform: uppercase; color: var(--rs-text); }
+.rs-hint { display: block; margin-top: 5px; font-size: 11px; color: var(--rs-faint); }
+.rs-input { width: 100%; padding: 11px 14px; border: 0.5px solid var(--rs-line-strong); border-radius: 10px; background: var(--rs-bg); font-family: var(--rs-font-body); font-size: 13px; color: var(--rs-ink); outline: none; }
+.rs-input:focus { border-color: var(--rs-ink); background: var(--rs-card); }
+.rs-btn { width: 100%; padding: 14px; border: none; border-radius: var(--rs-radius-md); background: var(--rs-ink); font-family: var(--rs-font-body); font-size: 13px; font-weight: 700; letter-spacing: 0.4px; color: #fff; cursor: pointer; transition: opacity 150ms; }
+.rs-btn:hover:not(:disabled) { opacity: 0.87; }
+.rs-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.rs-btn--ghost { border: 0.5px solid rgba(0, 0, 0, 0.12); background: transparent; color: var(--rs-text); }
+.rs-btn:focus-visible, .rs-back:focus-visible { outline: 2px solid var(--rs-ink); outline-offset: 2px; }
+.rs-error { margin: 4px 0 14px; padding: 12px 16px; border: 0.5px solid #fecaca; border-radius: 10px; background: #fef2f2; font-size: 12px; line-height: 1.6; color: #dc2626; }
+
+/* Back arrow row at the top of a step card */
+.rs-backbar { display: flex; align-items: center; justify-content: space-between; height: 32px; margin-bottom: 24px; }
+.rs-back { width: 32px; height: 32px; border: 1px solid rgba(0, 0, 0, 0.12); border-radius: 50%; background: #fff; font-size: 15px; line-height: 1; color: #333; cursor: pointer; }
+.rs-back:hover:not(:disabled) { border-color: rgba(0, 0, 0, 0.3); }
+.rs-back:disabled { opacity: 0.5; cursor: default; }
+.rs-back--empty { border-color: transparent; background: transparent; cursor: default; }
+.rs-saved { font-size: 11px; color: var(--rs-faint); }
