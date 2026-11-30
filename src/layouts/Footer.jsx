@@ -115,7 +115,6 @@ function Footer() {
               <div style={{ fontSize: "10px", fontWeight: 600, letterSpacing: "2px", textTransform: "uppercase", color: "rgba(255,255,255,0.3)", marginBottom: "18px" }}>Toolkit</div>
               <ul style={{ listStyle: "none", padding: 0, margin: 0 }}>
                 {[
-                  { name: "Freebies", to: "/pages/toolkit/freebies", internal: true },
                   { name: "Premium Tools", to: "/pages/toolkit/premium-tools", internal: true },
                   { name: "Knowledge Center", to: "/pages/toolkit/knowledge-center", internal: true },
                   { name: "Playlist Submission", to: "/submit-track", internal: true },
