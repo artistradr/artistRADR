@@ -1,8 +1,6 @@
 import { useSupabaseAuth } from "context/SupabaseAuthContext";
 import { useAuthGate } from "context/AuthGateContext";
-import Navbar from "layouts/Navbar";
-import Footer from "layouts/Footer";
-import routes from "routes";
+import PageShell from "components/radr/PageShell";
 import usePlaylistSubmission from "./usePlaylistSubmission";
 import { STEPS } from "./steps";
 import { PAGE_CSS } from "./styles";
@@ -46,13 +44,13 @@ export default function PlaylistSubmissionPage() {
   return (
     <>
       <style>{PAGE_CSS}</style>
-      <div className="ps-page" style={{ position:"relative" }}>
-        <Navbar routes={routes} action={{ type:"internal", route:"/submit-track", label:"Submit Track" }} />
-        {isLocked && <LockOverlay onUnlock={handleLockCTA} />}
-
+      <PageShell
+        navAction={{ type: "internal", route: "/submit-track", label: "Submit Track" }}
+        overlay={isLocked && <LockOverlay onUnlock={handleLockCTA} />}
+      >
         <Masthead lockStyle={lockStyle} allUnlocked={flow.allUnlocked} currentStep={flow.currentStep} progressPct={flow.progressPct} />
 
-        <div className="ps-body" style={lockStyle}>
+        <div className="rs-wrap rs-body" style={lockStyle}>
           <div>
             <HowItWorks />
             {flow.allUnlocked && (
@@ -65,9 +63,7 @@ export default function PlaylistSubmissionPage() {
           </div>
           <SidePanel currentStep={flow.currentStep} stepComplete={flow.stepComplete} user={user} />
         </div>
-
-        <Footer />
-      </div>
+      </PageShell>
     </>
   );
 }

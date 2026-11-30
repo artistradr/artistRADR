@@ -1,0 +1,23 @@
+/* Song step: Spotify search results and the chosen track. Layout, fields and buttons come from radr-system.css. */
+.sp-art { width: 48px; height: 48px; flex-shrink: 0; border-radius: 8px; object-fit: cover; background: var(--rs-bg); }
+.sp-art--empty { display: block; border: 0.5px solid var(--rs-line); }
+
+.sp-results { margin: 12px 0 0; padding: 0; list-style: none; overflow: hidden; border: 0.5px solid var(--rs-line-strong); border-radius: var(--rs-radius-md); background: var(--rs-card); }
+.sp-results li + li { border-top: 0.5px solid var(--rs-line); }
+.sp-result { display: flex; align-items: center; gap: 12px; width: 100%; padding: 10px 12px; border: none; background: var(--rs-card); font-family: var(--rs-font-body); text-align: left; color: var(--rs-ink); cursor: pointer; transition: background 150ms; }
+.sp-result:hover { background: var(--rs-red-soft); color: var(--rs-ink); }
+.sp-result:focus-visible { outline: 2px solid var(--rs-red); outline-offset: -2px; }
+.sp-result-text { display: block; flex: 1; min-width: 0; }
+.sp-result-name, .sp-result-hint { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sp-result-name { font-size: 13px; font-weight: 600; color: var(--rs-ink); }
+.sp-result-hint { margin-top: 2px; font-size: 12px; font-weight: 300; color: var(--rs-soft); }
+.sp-result-pick { flex-shrink: 0; font-size: 11px; font-weight: 700; letter-spacing: 0.4px; color: var(--rs-red); }
+
+.sp-selected { display: flex; align-items: center; gap: 14px; margin-bottom: 20px; padding: 14px; border: 0.5px solid var(--rs-line-strong); border-radius: var(--rs-radius-md); background: var(--rs-bg); }
+.sp-selected .sp-art { width: 72px; height: 72px; border-radius: 10px; }
+.sp-selected-name { overflow: hidden; font-size: 15px; font-weight: 700; color: var(--rs-ink); text-overflow: ellipsis; white-space: nowrap; }
+.sp-selected-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 8px; font-size: 12px; }
+.sp-selected-actions a, .sp-linkbtn { color: var(--rs-red); font-weight: 600; text-decoration: underline; }
+.sp-selected-actions a:hover, .sp-linkbtn:hover { color: var(--rs-red-dark); }
+.sp-linkbtn { padding: 0; border: none; background: none; font-family: var(--rs-font-body); font-size: 12px; cursor: pointer; }
+.sp-linkbtn--block { display: block; margin-top: 10px; }

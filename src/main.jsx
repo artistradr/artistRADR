@@ -6,6 +6,7 @@ import "@fontsource/dm-sans/700.css";
 import App from "./App.jsx";
 
 import "./index.css";
+import "./styles/radr-system.css";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>

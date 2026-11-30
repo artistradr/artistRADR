@@ -1,4 +1,5 @@
 import PropTypes from "prop-types";
+import StepDots from "components/radr/StepDots";
 
 // Top row of the modal: a back arrow (after the first stage) and progress dots.
 export default function StageHeader({ step, total, onBack, disabled = false }) {
@@ -9,14 +10,7 @@ export default function StageHeader({ step, total, onBack, disabled = false }) {
       ) : (
         <span className="auth-back auth-back--empty" aria-hidden="true" />
       )}
-      <div className="auth-dots" role="img" aria-label={`Step ${step + 1} of ${total}`}>
-        {Array.from({ length: total }, (_, i) => {
-          let state = "";
-          if (i === step) state = " auth-dot--on";
-          else if (i < step) state = " auth-dot--done";
-          return <span key={i} className={`auth-dot${state}`} />;
-        })}
-      </div>
+      <StepDots step={step} total={total} />
     </div>
   );
 }
