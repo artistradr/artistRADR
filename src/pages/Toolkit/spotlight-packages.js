@@ -1,5 +1,6 @@
 // Spotlight pricing (USD). Edit here only — the page reads everything from this file.
-// Keep the prices in step with PRICES_USD in supabase/functions/paystack-spotlight/index.ts.
+// Keep the prices in step with PRICES_USD in supabase/functions/paystack-spotlight/index.ts
+// and with the price list in the supabase/migrations spotlight_payments trigger.
 // Every package includes a RADR Curated Playlist placement.
 export const PACKAGES = [
   {

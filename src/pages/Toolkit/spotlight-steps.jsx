@@ -23,13 +23,27 @@ export function ErrorBox({ error }) {
 // appears in one panel under the cards and switches when a different card is picked.
 export function PlanStep({ plan, onPick, onNext }) {
   const chosen = PACKAGES.find((p) => p.id === plan) || null;
+
+  // Radio group keyboard rules: arrows move and select, and Tab reaches only one card.
+  const onKeyDown = (e) => {
+    const move = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+    if (!move) return;
+    e.preventDefault();
+    const cards = Array.from(e.currentTarget.querySelectorAll('[role="radio"]'));
+    const from = cards.indexOf(e.target);
+    if (from < 0) return;
+    const to = (from + move + cards.length) % cards.length;
+    onPick(PACKAGES[to].id);
+    cards[to].focus();
+  };
+
   return (
     <div className="rs-stage">
       <h2 className="rs-h2">Choose your package</h2>
       <p className="rs-p">Pick a package to see what&apos;s included. Every package includes a RADR Curated Playlist placement.</p>
 
-      <div className="sp-pkgs" role="radiogroup" aria-label="Spotlight package">
-        {PACKAGES.map((p) => {
+      <div className="sp-pkgs" role="radiogroup" aria-label="Spotlight package" onKeyDown={onKeyDown}>
+        {PACKAGES.map((p, i) => {
           const picked = plan === p.id;
           return (
             <button
@@ -37,6 +51,7 @@ export function PlanStep({ plan, onPick, onNext }) {
               type="button"
               role="radio"
               aria-checked={picked}
+              tabIndex={picked || (!chosen && i === 0) ? 0 : -1}
               className={`sp-pkg${p.tag ? " sp-pkg--featured" : ""}${picked ? " sp-pkg--picked" : ""}`}
               onClick={() => onPick(p.id)}
             >
