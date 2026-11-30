@@ -4,10 +4,12 @@ import { useSupabaseAuth } from "context/SupabaseAuthContext";
 import { useAuthGate } from "context/AuthGateContext";
 import PageShell from "components/radr/PageShell";
 import SpotlightMasthead from "./SpotlightMasthead";
-import { SpotlightHowItWorks, SpotlightSidePanel } from "./SpotlightInfo";
+import { SpotlightHowItWorks, SpotlightSidePanel, STEP_COUNT } from "./SpotlightInfo";
 import { PlanStep, DetailsStep, PayStep } from "./spotlight-steps";
+import SongStep from "./spotlight-song";
+import { spotifyUrl } from "../campaigns/spotifyTrack";
 import {
-  EMPTY, validate, hasProgress, loadDraft, saveDraft,
+  EMPTY, validate, validateSong, hasProgress, loadDraft, saveDraft,
   saveSubmission, startSpotlightCheckout, verifyPayment,
 } from "./spotlight-form";
 
@@ -26,6 +28,7 @@ const RESULTS = {
 };
 
 const NARROW = { maxWidth: "260px", margin: "0 auto" };
+const LAST = STEP_COUNT - 1; // steps: 0 package, 1 song, 2 details, 3 pay
 
 export default function SpotlightSubmissionPage() {
   const { user, loading: authLoading } = useSupabaseAuth();
@@ -46,6 +49,11 @@ export default function SpotlightSubmissionPage() {
   const isGuest = !authLoading && !user;
   const set = (k) => (e) => setForm((p) => ({ ...p, [k]: e.target.value }));
 
+  // The chosen song: a Spotify track, or (if search is down) a pasted track link.
+  const pickTrack = (track) => setForm((p) => ({ ...p, track, featuredTrackUrl: spotifyUrl(track) || "" }));
+  const acceptLink = (id) => setForm((p) => ({ ...p, track: null, featuredTrackUrl: `https://open.spotify.com/track/${id}` }));
+  const clearSong = () => setForm((p) => ({ ...p, track: null, featuredTrackUrl: "" }));
+
   // Load the saved draft once the artist is signed in.
   useEffect(() => {
     if (!user) return undefined;
@@ -56,7 +64,7 @@ export default function SpotlightSubmissionPage() {
       if (d) {
         setPlan(d.package);
         // A draft with no package can only resume at the first step.
-        setStep(d.package ? d.step : 0);
+        setStep(d.package ? Math.min(Math.max(d.step, 0), LAST) : 0);
         setForm({ ...EMPTY, email, ...(d.data?.form || {}) });
         setSubmissionId(d.data?.submissionId || null);
       } else {
@@ -124,17 +132,25 @@ export default function SpotlightSubmissionPage() {
 
   const go = (n) => { setError(null); setStep(n); };
 
+  const toDetails = () => {
+    const problem = validateSong(form);
+    if (problem) { setError(problem); return; }
+    go(2);
+  };
+
   const toPayment = () => {
     const problem = validate(form);
     if (problem) { setError(problem); return; }
-    go(2);
+    go(3);
   };
 
   const pay = async () => {
     // A restored draft can land on this step with a gap, so check again before charging.
     if (!plan) { setStep(0); setError("Please pick a package first."); return; }
+    const songProblem = validateSong(form);
+    if (songProblem) { setStep(1); setError(songProblem); return; }
     const problem = validate(form);
-    if (problem) { setStep(1); setError(problem); return; }
+    if (problem) { setStep(2); setError(problem); return; }
 
     setBusy(true);
     setError(null);
@@ -148,7 +164,7 @@ export default function SpotlightSubmissionPage() {
       return;
     }
     setSubmissionId(id);
-    await saveDraft(user.id, { plan, step: 2, form, submissionId: id });
+    await saveDraft(user.id, { plan, step: LAST, form, submissionId: id });
     try {
       await startSpotlightCheckout(id);
     } catch (err) {
@@ -202,15 +218,16 @@ export default function SpotlightSubmissionPage() {
           <span className="rs-saved" aria-live="polite">{saved ? "Draft saved" : ""}</span>
         </div>
         {step === 0 && <PlanStep plan={plan} onPick={setPlan} onNext={() => go(1)} />}
-        {step === 1 && <DetailsStep form={form} set={set} error={error} onNext={toPayment} />}
-        {step === 2 && <PayStep plan={plan} form={form} busy={busy} error={error} onPay={pay} />}
+        {step === 1 && <SongStep form={form} onPick={pickTrack} onLink={acceptLink} onClear={clearSong} error={error} onNext={toDetails} />}
+        {step === 2 && <DetailsStep form={form} set={set} error={error} onNext={toPayment} />}
+        {step === 3 && <PayStep plan={plan} form={form} busy={busy} error={error} onPay={pay} />}
       </>
     );
   }
 
   return (
     <PageShell navAction={{ type: "internal", route: "/submit-spotlight", label: "Get Featured" }}>
-      <SpotlightMasthead step={step} total={3} done={result === "paid"} />
+      <SpotlightMasthead step={step} total={STEP_COUNT} done={result === "paid"} />
 
       <div className="rs-wrap rs-body">
         <div>
