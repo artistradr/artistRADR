@@ -1,7 +1,8 @@
+import StepDots from "pages/Auth/StepDots";
 import { PACKAGES } from "./spotlight-packages";
 
 // Page header for the Spotlight page. Same layout as the playlist submission masthead:
-// title on the left, short description and step progress on the right.
+// title on the left; description, RADR stepper and percentage on the right.
 export default function SpotlightMasthead({ step, total, done }) {
   const pct = done ? 100 : Math.round((step / total) * 100);
   const low = PACKAGES[0].price;
@@ -15,7 +16,7 @@ export default function SpotlightMasthead({ step, total, done }) {
             <div style={{ fontSize: "10px", fontWeight: 600, letterSpacing: "3px", textTransform: "uppercase", color: "#D94F2B", marginBottom: "8px" }}>
               Artist RADR · Spotlight
             </div>
-            <h1 style={{ fontFamily: "var(--font-display)", fontSize: "clamp(2.2rem,6vw,4.2rem)", fontWeight: 800, textTransform: "uppercase", letterSpacing: "2px", lineHeight: 1, color: "#111", margin: 0 }}>
+            <h1 style={{ fontFamily: "var(--font-display)", fontSize: "clamp(2.8rem,6vw,4.5rem)", fontWeight: 800, textTransform: "uppercase", letterSpacing: "2px", lineHeight: 1, color: "#111", margin: 0 }}>
               Get Your<br />RADR Spotlight
             </h1>
           </div>
@@ -23,14 +24,9 @@ export default function SpotlightMasthead({ step, total, done }) {
             <p style={{ fontSize: "14px", color: "#888", fontWeight: 300, lineHeight: 1.7, margin: "0 0 16px" }}>
               Packages from ${low} to ${high}, each with a RADR Curated Playlist placement. Complete {total} steps to submit.
             </p>
-            <div style={{ maxWidth: "280px" }}>
-              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "8px" }}>
-                <span style={{ fontSize: "11px", fontWeight: 600, color: "#aaa" }}>
-                  {done ? "Payment received — submission sent" : `Step ${Math.min(step + 1, total)} of ${total}`}
-                </span>
-                <span style={{ fontSize: "12px", fontWeight: 800, color: done ? "#22c55e" : "#D94F2B" }}>{pct}%</span>
-              </div>
-              <div className="sp-prog-track"><div className="sp-prog-fill" style={{ width: `${pct}%` }} /></div>
+            <div style={{ maxWidth: "280px", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+              <StepDots step={step} total={total} done={done} />
+              <span style={{ fontSize: "12px", fontWeight: 800, color: done ? "#22c55e" : "#D94F2B" }}>{pct}%</span>
             </div>
           </div>
         </div>
