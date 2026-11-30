@@ -1,8 +1,8 @@
 import { useState, useEffect, useRef } from "react";
 import { supabase } from "../../supabaseClient";
 import { useSupabaseAuth } from "context/SupabaseAuthContext";
-import { useAuthGate } from "context/AuthGateContext";
 import PageShell from "components/radr/PageShell";
+import AccessGate from "components/radr/AccessGate";
 import SpotlightMasthead from "./SpotlightMasthead";
 import { SpotlightSidePanel, STEP_COUNT } from "./SpotlightInfo";
 import { PlanStep, DetailsStep, PayStep } from "./spotlight-steps";
@@ -27,12 +27,22 @@ const RESULTS = {
   failed: ["Payment didn't go through", "You have not been charged for this attempt. Your details are saved, so you can try again."],
 };
 
+// Shown over the page while the visitor is signed out.
+const GATE = {
+  title: "Spotlight Submission",
+  description: "You need a RADR account to apply for a RADR Spotlight feature. It is free to create and takes less than a minute.",
+  benefits: [
+    "Get featured with the RADR Spotlight",
+    "Your progress is saved as you go",
+    "Free account. Pay only for the package you choose",
+  ],
+};
+
 const NARROW = { maxWidth: "260px", margin: "0 auto" };
 const LAST = STEP_COUNT - 1; // steps: 0 package, 1 song, 2 details, 3 pay
 
 export default function SpotlightSubmissionPage() {
   const { user, loading: authLoading } = useSupabaseAuth();
-  const { requireAuth } = useAuthGate();
   const [step, setStep] = useState(0);
   const [plan, setPlan] = useState(null);
   const [form, setForm] = useState(EMPTY);
@@ -48,6 +58,14 @@ export default function SpotlightSubmissionPage() {
 
   const isGuest = !authLoading && !user;
   const set = (k) => (e) => setForm((p) => ({ ...p, [k]: e.target.value }));
+
+  // While signed out the page is blurred and not clickable, behind the account gate.
+  const lockStyle = {
+    filter: isGuest ? "blur(2px)" : "none",
+    pointerEvents: isGuest ? "none" : "auto",
+    userSelect: isGuest ? "none" : "auto",
+    transition: "filter 300ms",
+  };
 
   // The chosen song: a Spotify track, or (if search is down) a pasted track link.
   const pickTrack = (track) => setForm((p) => ({ ...p, track, featuredTrackUrl: spotifyUrl(track) || "" }));
@@ -118,18 +136,6 @@ export default function SpotlightSubmissionPage() {
       .then(({ data }) => setMine(data || []));
   }, [user?.id, result]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const openAuth = (mode) =>
-    requireAuth(null, {
-      title: "Spotlight",
-      description: "Create a free RADR account or sign in to get your RADR Spotlight.",
-      benefits: [
-        "Get featured with the RADR Spotlight",
-        "Your progress is saved as you go",
-        "Free account — pay only for the package you choose",
-      ],
-      defaultMode: mode,
-    });
-
   const go = (n) => { setError(null); setStep(n); };
 
   const toDetails = () => {
@@ -179,20 +185,12 @@ export default function SpotlightSubmissionPage() {
   };
 
   // The package step has no wrapper card: the package cards sit straight on the page.
-  const bare = !isGuest && !result && ready && step === 0;
+  const bare = !result && (isGuest || (ready && step === 0));
 
   let card;
   if (isGuest) {
-    card = (
-      <div className="rs-center">
-        <h2 className="rs-h2">Members only</h2>
-        <p className="rs-p">Create a free RADR account or sign in to pick a package. Your progress is saved as you go.</p>
-        <div style={{ display: "flex", flexDirection: "column", gap: "10px", maxWidth: "320px", margin: "0 auto" }}>
-          <button type="button" className="rs-btn" onClick={() => openAuth("register")}>Create Free Account</button>
-          <button type="button" className="rs-btn rs-btn--ghost" onClick={() => openAuth("signin")}>Sign In</button>
-        </div>
-      </div>
-    );
+    // A non-interactive preview of the first step, shown blurred behind the account gate.
+    card = <PlanStep plan={null} onPick={() => {}} onNext={() => {}} />;
   } else if (result) {
     const [title, text] = RESULTS[result] || RESULTS.pending;
     card = (
@@ -226,10 +224,15 @@ export default function SpotlightSubmissionPage() {
   }
 
   return (
-    <PageShell navAction={{ type: "internal", route: "/submit-spotlight", label: "Get Featured" }}>
-      <SpotlightMasthead step={step} total={STEP_COUNT} done={result === "paid"} />
+    <PageShell
+      navAction={{ type: "internal", route: "/submit-spotlight", label: "Get Featured" }}
+      overlay={isGuest && <AccessGate config={GATE} />}
+    >
+      <div style={lockStyle}>
+        <SpotlightMasthead step={step} total={STEP_COUNT} done={result === "paid"} />
+      </div>
 
-      <div className="rs-wrap rs-body">
+      <div className="rs-wrap rs-body" style={lockStyle}>
         <div>
           <div className={bare ? undefined : "rs-card"}>{card}</div>
         </div>

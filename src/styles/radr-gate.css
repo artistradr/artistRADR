@@ -1,0 +1,22 @@
+/* ══ RADR "account required" gate (rs-access-*) ══
+   Part of the Artist RADR design system; uses the tokens in radr-system.css.
+   The full-screen layer (.rs-gate, .rs-gate-bg) comes from radr-auth.css.
+   Loaded by src/components/radr/AccessGate.jsx. */
+
+.rs-access { position: relative; z-index: 1; box-sizing: border-box; flex-shrink: 0; width: 100%; max-width: 460px; padding: 40px 36px 26px; border: 0.5px solid var(--rs-line); border-radius: 24px; background: var(--rs-card); box-shadow: 0 24px 60px rgba(0, 0, 0, 0.13); text-align: center; font-family: var(--rs-font-body); animation: rs-fade-up 320ms ease both; }
+.rs-access-icon { display: flex; align-items: center; justify-content: center; width: 56px; height: 56px; margin: 0 auto 18px; border-radius: 16px; background: var(--rs-ink); color: #fff; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15); }
+.rs-access-kicker { display: inline-flex; align-items: center; gap: 7px; margin-bottom: 14px; padding: 5px 14px; border: 0.5px solid var(--rs-red-soft); border-radius: 100px; background: var(--rs-red-soft); font-size: 10px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--rs-red); }
+.rs-access-kicker span { width: 5px; height: 5px; border-radius: 50%; background: var(--rs-red); }
+.rs-access-title { margin: 0 0 10px; font-family: var(--rs-font-display); font-size: 1.6rem; font-weight: 800; line-height: 1.1; letter-spacing: 1px; text-transform: uppercase; color: var(--rs-ink); }
+.rs-access-text { max-width: 360px; margin: 0 auto 22px; font-size: 14px; font-weight: 300; line-height: 1.7; color: var(--rs-text); }
+.rs-access-points { margin: 0 0 24px; padding: 16px 20px; border-radius: 14px; background: var(--rs-bg); text-align: left; }
+.rs-access-actions { display: flex; flex-direction: column; gap: 10px; }
+.rs-access-skip { margin-top: 16px; padding: 6px 10px; border: 0; background: none; font-family: var(--rs-font-body); font-size: 13px; font-weight: 600; color: var(--rs-muted); cursor: pointer; transition: color 150ms; }
+.rs-access-skip:hover { color: var(--rs-ink); text-decoration: underline; }
+.rs-access-skip:focus-visible { outline: 2px solid var(--rs-red); outline-offset: 2px; border-radius: 6px; }
+
+@media (max-width: 480px) {
+  .rs-access { padding: 32px 22px 20px; border-radius: 20px; }
+  .rs-access-title { font-size: 1.4rem; }
+}
+@media (prefers-reduced-motion: reduce) { .rs-access { animation: none; } }

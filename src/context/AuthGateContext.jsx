@@ -1,17 +1,13 @@
 // src/context/AuthGateContext.jsx
 // Global auth gate: wrap the app in <AuthGateProvider>, then call
 //   const { requireAuth } = useAuthGate();
-//   requireAuth(onSuccess, { title, description, benefits, kicker, defaultMode });
-// from any page, playlist submission, campaigns or spotlight, to open the RADR
-// create-account / sign-in pop-up. The pop-up itself lives in
-// components/radr/AuthOverlay (the same two-column panel the page gates use),
-// so there is one look everywhere. Styles: styles/radr-auth.css.
-//
-// onSuccess may be null. It runs once the visitor is signed in, then the pop-up closes.
-// defaultMode: "register" (default) or "signin".
+//   requireAuth(null, { title, description, benefits, kicker });
+// from any page to show the RADR "account required" pop-up. It explains that an account
+// is needed and offers Create Account, Sign In or Continue exploring. The pop-up itself
+// is components/radr/AccessGate (the same one the page gates use). Styles: styles/radr-gate.css.
 
 import { createContext, useContext, useState, useCallback } from "react";
-import AuthOverlay from "components/radr/AuthOverlay";
+import AccessGate from "components/radr/AccessGate";
 
 const AuthGateContext = createContext(null);
 
@@ -20,32 +16,20 @@ export function useAuthGate() {
 }
 
 export function AuthGateProvider({ children }) {
-  const [isOpen, setIsOpen] = useState(false);
   const [config, setConfig] = useState(null);
-  const [callback, setCallback] = useState(null);
 
-  const requireAuth = useCallback((onSuccess, gateConfig = {}) => {
+  // The first argument is kept so older callers still work; the visitor now signs in on the
+  // Sign In page and comes back here, so there is no in-place callback to run.
+  const requireAuth = useCallback((_onSuccess, gateConfig = {}) => {
     setConfig(gateConfig || {});
-    setCallback(() => onSuccess || null);
-    setIsOpen(true);
   }, []);
 
-  const closeGate = useCallback(() => {
-    setIsOpen(false);
-    setConfig(null);
-    setCallback(null);
-  }, []);
-
-  const handleSuccess = useCallback(() => {
-    const run = callback;
-    closeGate();
-    if (typeof run === "function") run();
-  }, [callback, closeGate]);
+  const closeGate = useCallback(() => setConfig(null), []);
 
   return (
     <AuthGateContext.Provider value={{ requireAuth, closeGate }}>
       {children}
-      {isOpen && <AuthOverlay modal config={config} onClose={closeGate} onSuccess={handleSuccess} />}
+      {config && <AccessGate modal config={config} onClose={closeGate} />}
     </AuthGateContext.Provider>
   );
 }

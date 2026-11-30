@@ -1,6 +1,6 @@
 import { useSupabaseAuth } from "context/SupabaseAuthContext";
 import PageShell from "components/radr/PageShell";
-import AuthOverlay from "components/radr/AuthOverlay";
+import AccessGate from "components/radr/AccessGate";
 import usePlaylistSubmission from "./usePlaylistSubmission";
 import { STEPS } from "./steps";
 import { PAGE_CSS } from "./styles";
@@ -10,10 +10,10 @@ import StepCard from "./StepCard";
 import OptionalFollows from "./OptionalFollows";
 import SidePanel from "./SidePanel";
 
-// Shown over the page while the visitor is signed out (same panel as every other RADR gate).
+// Shown over the page while the visitor is signed out.
 const GATE = {
   title: "Playlist Submission",
-  description: "Create a free RADR account or sign in to submit your track for playlist consideration.",
+  description: "You need a RADR account to submit your track for playlist consideration. It is free to create and takes less than a minute.",
   benefits: [
     "Submit tracks to RADR curated playlists",
     "Follow our playlists and tick them off as you go",
@@ -39,7 +39,7 @@ export default function PlaylistSubmissionPage() {
       <style>{PAGE_CSS}</style>
       <PageShell
         navAction={{ type: "internal", route: "/submit-track", label: "Submit Track" }}
-        overlay={isLocked && <AuthOverlay config={GATE} />}
+        overlay={isLocked && <AccessGate config={GATE} />}
       >
         <Masthead lockStyle={lockStyle} allUnlocked={flow.allUnlocked} currentStep={flow.currentStep} progressPct={flow.progressPct} />
 
