@@ -6,7 +6,7 @@
 export const PACKAGES = [
   {
     id: "blip",
-    name: "RADR Starter",
+    name: "RADR Blip",
     price: 50,
     tag: null,
     blurb: "Get on the radar with a web feature and a playlist placement.",

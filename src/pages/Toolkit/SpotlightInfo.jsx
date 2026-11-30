@@ -6,7 +6,7 @@ const low = PACKAGES[0].price;
 const high = PACKAGES[PACKAGES.length - 1].price;
 
 export const STEP_INFO = [
-  { label: "Choose your package", text: `Starter, Spark or Headline, from $${low} to $${high}` },
+  { label: "Choose your package", text: `Blip, Spark or Headline, from $${low} to $${high}` },
   { label: "Choose your song", text: "Search Spotify or paste the track link" },
   { label: "Your details", text: "Your artist info and a short bio" },
   { label: "Review & pay", text: "Pay securely with Paystack" },
