@@ -55,7 +55,8 @@ export default function SpotlightSubmissionPage() {
       const email = user.email || "";
       if (d) {
         setPlan(d.package);
-        setStep(d.step);
+        // A draft with no package can only resume at the first step.
+        setStep(d.package ? d.step : 0);
         setForm({ ...EMPTY, email, ...(d.data?.form || {}) });
         setSubmissionId(d.data?.submissionId || null);
       } else {
@@ -130,6 +131,11 @@ export default function SpotlightSubmissionPage() {
   };
 
   const pay = async () => {
+    // A restored draft can land on this step with a gap, so check again before charging.
+    if (!plan) { setStep(0); setError("Please pick a package first."); return; }
+    const problem = validate(form);
+    if (problem) { setStep(1); setError(problem); return; }
+
     setBusy(true);
     setError(null);
     let id;
