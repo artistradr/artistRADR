@@ -162,6 +162,9 @@ export default function SpotlightSubmissionPage() {
     setForm({ ...EMPTY, email: user?.email || "" });
   };
 
+  // The package step has no wrapper card: the package cards sit straight on the page.
+  const bare = !isGuest && !result && ready && step === 0;
+
   let card;
   if (isGuest) {
     card = (
@@ -212,7 +215,7 @@ export default function SpotlightSubmissionPage() {
       <div className="rs-wrap rs-body">
         <div>
           <SpotlightHowItWorks />
-          <div className="rs-card">{card}</div>
+          <div className={bare ? undefined : "rs-card"}>{card}</div>
         </div>
 
         <div>
