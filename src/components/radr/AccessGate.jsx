@@ -15,7 +15,7 @@ const DEFAULTS = {
 // the message and buttons on the left, the brand copy and benefits on the right
 // (phones show the left side only). It never shows a form itself: Create Free Account
 // and Sign In take the visitor to those pages and bring them back here afterwards,
-// and Continue exploring lets them keep browsing the site.
+// and Continue exploring takes them back to the page they came from.
 //
 // Page gate: the visitor cannot use the page until they sign in.
 //   <PageShell overlay={isGuest && <AccessGate config={GATE} />}> ... </PageShell>
@@ -52,9 +52,14 @@ export default function AccessGate({ config, modal = false, onClose }) {
     onClose?.();
     navigate(path, { state: { from: location } });
   };
+
+  // Continue exploring: the pop-up just closes (the visitor is still where they were). A page
+  // gate goes back one step in the browser history, to the exact page they came from. If they
+  // opened this page directly (nothing to go back to in this tab), it goes to the home page.
   const explore = () => {
-    if (onClose) onClose();
-    else navigate("/");
+    if (onClose) { onClose(); return; }
+    if ((window.history.state?.idx ?? 0) > 0) navigate(-1);
+    else navigate("/", { replace: true });
   };
 
   return (
