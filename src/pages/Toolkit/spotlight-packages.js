@@ -2,10 +2,11 @@
 // Keep the prices in step with PRICES_USD in supabase/functions/paystack-spotlight/index.ts
 // and with the price list in the supabase/migrations spotlight_payments trigger.
 // Every package includes a RADR Curated Playlist placement.
+// The ids are internal (database and payment function), so they stay the same when a name changes.
 export const PACKAGES = [
   {
     id: "blip",
-    name: "RADR Blip",
+    name: "RADR Starter",
     price: 50,
     tag: null,
     blurb: "Get on the radar with a web feature and a playlist placement.",
@@ -13,7 +14,7 @@ export const PACKAGES = [
   },
   {
     id: "sweep",
-    name: "RADR Sweep",
+    name: "RADR Spark",
     price: 200,
     tag: null,
     blurb: "Wider reach across the web, Instagram and YouTube.",
@@ -21,7 +22,7 @@ export const PACKAGES = [
   },
   {
     id: "beacon",
-    name: "RADR Beacon",
+    name: "RADR Headline",
     price: 500,
     tag: "Best value",
     blurb: "The full RADR treatment, including a feature interview.",
