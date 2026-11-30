@@ -2,6 +2,7 @@
 -- NOT APPLIED YET. Review, then apply once (Supabase MCP or SQL editor).
 --
 -- 1. spotlight_drafts: one saved draft per artist (plan, step, form data).
+--    Steps are 0 package, 1 song, 2 details, 3 pay.
 -- 2. spotlight_submissions: new `package` column and an `awaiting_payment` status.
 --    A row is created when the artist reaches the Pay step. It becomes `open`
 --    (ready for staff review) only when its payment is marked paid, by the trigger below.
@@ -9,12 +10,16 @@
 --
 -- The price is never taken from the browser: the paystack-spotlight Edge Function
 -- reads `package` from the row and looks the price up on the server.
+--
+-- ALREADY APPLIED an earlier version of this file? Run only this to allow the 4th step:
+--   alter table public.spotlight_drafts drop constraint spotlight_drafts_step_check;
+--   alter table public.spotlight_drafts add constraint spotlight_drafts_step_check check (step between 0 and 3);
 
 -- ---------- 1. Drafts ----------
 create table public.spotlight_drafts (
   user_id    uuid primary key default auth.uid() references auth.users (id) on delete cascade,
   package    text check (package in ('blip', 'sweep', 'beacon')),
-  step       smallint not null default 0 check (step between 0 and 2),
+  step       smallint not null default 0 check (step between 0 and 3),
   data       jsonb not null default '{}'::jsonb check (pg_column_size(data) < 20000),
   updated_at timestamptz not null default now()
 );
