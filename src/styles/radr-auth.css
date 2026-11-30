@@ -1,0 +1,58 @@
+/* ══ RADR sign-in / create-account pop-up (rs-gate-*, rs-auth-*) ══
+   Part of the Artist RADR design system; uses the tokens in radr-system.css.
+   Loaded by src/components/radr/AuthPanel.jsx. Use it through <AuthOverlay> (see that file). */
+
+/* Full-screen layer: a blurred page behind, the panel in front. */
+.rs-gate { position: fixed; inset: 0; z-index: 100; display: flex; align-items: flex-start; justify-content: center; box-sizing: border-box; padding: 90px var(--rs-gutter) var(--rs-gutter); overflow-y: auto; font-family: var(--rs-font-body); }
+.rs-gate--modal { z-index: 9999; padding-top: 80px; }
+.rs-gate-bg { position: fixed; inset: 0; background: rgba(247, 246, 243, 0.75); backdrop-filter: blur(14px); }
+.rs-gate--modal .rs-gate-bg { background: rgba(0, 0, 0, 0.5); backdrop-filter: blur(6px); }
+
+/* The panel: form on the left, brand copy on the right. Phones show the form only. */
+.rs-auth { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); flex-shrink: 0; width: 100%; max-width: 880px; overflow: hidden; border: 0.5px solid var(--rs-line); border-radius: 24px; background: var(--rs-card); box-shadow: 0 24px 60px rgba(0, 0, 0, 0.13); font-family: var(--rs-font-body); animation: rs-fade-up 320ms ease both; }
+.rs-auth-form { box-sizing: border-box; min-width: 0; padding: 36px 40px 32px; }
+.rs-auth-aside { box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; padding: 48px 44px; border-left: 0.5px solid var(--rs-line); background: var(--rs-bg); }
+.rs-auth-heading { margin: 12px 0 14px; font-family: var(--rs-font-display); font-size: clamp(1.7rem, 3vw, 2.3rem); font-weight: 800; line-height: 1.05; letter-spacing: 0.5px; text-transform: uppercase; color: var(--rs-ink); }
+.rs-auth-lede { margin: 0 0 24px; font-size: 14px; font-weight: 300; line-height: 1.7; color: var(--rs-text); }
+.rs-auth-points { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.rs-auth-points li { position: relative; padding-left: 26px; font-size: 13px; line-height: 1.5; color: var(--rs-ink); }
+.rs-auth-points li::before { content: "✓"; position: absolute; top: 0; left: 0; font-weight: 700; color: var(--rs-red); }
+
+.rs-auth-close { position: absolute; top: 14px; right: 14px; z-index: 2; display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; padding: 0; border: none; border-radius: 50%; background: rgba(0, 0, 0, 0.06); font-size: 20px; line-height: 1; color: var(--rs-text); cursor: pointer; transition: background 150ms, color 150ms; }
+.rs-auth-close:hover { background: var(--rs-red-soft); color: var(--rs-red); }
+.rs-auth-close:focus-visible { outline: 2px solid var(--rs-red); outline-offset: 2px; }
+
+/* Form pieces. Fields, errors, hints and buttons come from radr-system.css. */
+.rs-auth-title { margin: 0 0 8px; font-family: var(--rs-font-display); font-size: 1.7rem; font-weight: 800; letter-spacing: 0.5px; line-height: 1.1; text-align: center; text-transform: uppercase; color: var(--rs-ink); }
+.rs-auth-text { margin: 0 0 24px; font-size: 14px; font-weight: 300; line-height: 1.6; text-align: center; color: var(--rs-muted); }
+.rs-auth .rs-input { box-sizing: border-box; height: 46px; padding: 0 14px; font-size: 14px; }
+.rs-auth-inputwrap { position: relative; }
+.rs-auth-inputwrap .rs-input { padding-right: 64px; }
+.rs-auth-toggle { position: absolute; top: 50%; right: 14px; padding: 0; border: 0; background: none; font-family: var(--rs-font-body); font-size: 12px; font-weight: 600; color: var(--rs-muted); cursor: pointer; transform: translateY(-50%); }
+.rs-auth-toggle:hover { color: var(--rs-ink); }
+.rs-auth-toggle:focus-visible { outline: 2px solid var(--rs-red); outline-offset: 2px; }
+.rs-auth-labelrow { display: flex; align-items: baseline; justify-content: space-between; }
+.rs-auth-link { padding: 0; border: 0; background: none; font-family: var(--rs-font-body); font-size: 12px; font-weight: 600; text-decoration: none; color: var(--rs-red); cursor: pointer; }
+.rs-auth-link:hover:not(:disabled) { text-decoration: underline; }
+.rs-auth-link:disabled { opacity: 0.5; cursor: default; }
+.rs-auth-link:focus-visible { outline: 2px solid var(--rs-red); outline-offset: 2px; }
+.rs-auth-chip { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 20px; padding: 11px 14px; border: 0.5px solid var(--rs-line-strong); border-radius: 10px; background: var(--rs-bg); }
+.rs-auth-chip span { overflow: hidden; min-width: 0; font-size: 13px; font-weight: 500; text-overflow: ellipsis; white-space: nowrap; color: var(--rs-ink); }
+.rs-auth-or { display: flex; align-items: center; gap: 12px; margin: 18px 0; }
+.rs-auth-or::before, .rs-auth-or::after { content: ""; flex: 1; height: 0.5px; background: var(--rs-line-strong); }
+.rs-auth-or span { font-size: 12px; color: var(--rs-faint); }
+.rs-auth-foot { margin: 22px 0 0; padding-top: 18px; border-top: 0.5px solid var(--rs-line); text-align: center; font-size: 13px; color: var(--rs-muted); }
+.rs-auth-fine { margin: 14px 0 0; font-size: 11px; line-height: 1.6; text-align: center; color: var(--rs-faint); }
+.rs-auth-fine a { text-decoration: none; color: var(--rs-red); }
+.rs-auth-fine a:hover { text-decoration: underline; }
+.rs-hint--ok { color: var(--rs-green-dark); }
+.rs-hint--warn { color: #b45309; }
+.rs-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+@media (max-width: 760px) {
+  .rs-auth { grid-template-columns: minmax(0, 1fr); max-width: 440px; }
+  .rs-auth-aside { display: none; }
+  .rs-auth-form { padding: 28px 24px 24px; }
+  .rs-auth-form--closable .rs-backbar { margin-right: 44px; }
+}
+@media (prefers-reduced-motion: reduce) { .rs-auth { animation: none; } }
