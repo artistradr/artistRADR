@@ -6,7 +6,7 @@ import Navbar from "layouts/Navbar";
 import Footer from "layouts/Footer";
 import routes from "routes";
 import StageHeader from "pages/Auth/StageHeader";
-import "pages/Auth/AuthLayout.css"; // step dots and back arrow (the sign-up step style)
+import "pages/Auth/AuthLayout.css"; // back arrow and stepper dots (the RADR step style)
 import SpotlightMasthead from "./SpotlightMasthead";
 import { SpotlightHowItWorks, SpotlightSidePanel } from "./SpotlightInfo";
 import { PlanStep, DetailsStep, PayStep } from "./spotlight-steps";
@@ -186,7 +186,7 @@ export default function SpotlightSubmissionPage() {
   } else {
     card = (
       <>
-        <StageHeader step={step} total={3} onBack={() => go(step - 1)} disabled={busy} />
+        <StageHeader step={step} total={3} onBack={() => go(step - 1)} disabled={busy} showDots={false} />
         <div className="sp-saved" aria-live="polite">{saved ? "Draft saved" : ""}</div>
         {step === 0 && <PlanStep plan={plan} onPick={setPlan} onNext={() => go(1)} />}
         {step === 1 && <DetailsStep form={form} set={set} error={error} onNext={toPayment} />}
