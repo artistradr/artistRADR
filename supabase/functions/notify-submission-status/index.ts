@@ -7,14 +7,7 @@
 // The artist name, track name and email were typed into a public form, so they are untrusted:
 // all text is HTML-escaped, and nothing is sent unless the recipient is a valid email address.
 
-const LOGO_URL = "https://rjivkemajotafjvtalol.supabase.co/storage/v1/object/public/post-covers/radr-logo.png";
-
-const esc = (v: unknown, max = 200) =>
-  String(v ?? "")
-    .slice(0, max)
-    .replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
-
-const oneLine = (v: unknown, max = 120) => String(v ?? "").replace(/[\r\n]+/g, " ").slice(0, max);
+import { esc, oneLine, shell } from "./email-shell.ts";
 
 const EMAIL_RE = /^[^\s@<>"',;]+@[^\s@<>"',;]+\.[^\s@<>"',;]+$/;
 
@@ -25,50 +18,39 @@ function safeEqual(a: string, b: string): boolean {
   return diff === 0;
 }
 
-function shell(innerHtml: string) {
-  return `
-  <div style="background:#f7f6f3;padding:32px 16px;font-family:Helvetica,Arial,sans-serif;">
-    <table width="100%" style="max-width:480px;margin:0 auto;background:#ffffff;border-radius:16px;overflow:hidden;border:1px solid #eee;">
-      <tr>
-        <td style="background:#0E0E0E;padding:24px 32px;text-align:center;">
-          <img src="${LOGO_URL}" alt="Artist RADR" width="64" style="display:block;margin:0 auto;" />
-        </td>
-      </tr>
-      <tr>
-        <td style="padding:36px 32px;">
-          ${innerHtml}
-        </td>
-      </tr>
-      <tr>
-        <td style="background:#f7f6f3;padding:20px 32px;text-align:center;border-top:1px solid #eee;">
-          <p style="font-size:11px;color:#aaa;margin:0;">Artist RADR &middot; artistradr.com</p>
-        </td>
-      </tr>
-    </table>
-  </div>`;
-}
+type Copy = {
+  subject: (artist: string) => string;
+  preheader: (artist: string, track: string) => string;
+  body: (artist: string, track: string) => string; // artist and track arrive HTML-escaped
+  text: (artist: string, track: string) => string; // artist and track arrive as plain text
+};
 
-// deno-lint-ignore no-explicit-any
-const COPY: Record<string, { subject: (artist: string) => string; body: (artist: string, track: string) => string }> = {
+const COPY: Record<string, Copy> = {
   approved: {
     subject: (artist) => `You're in — ${artist} has been added to a RADR playlist`,
+    preheader: (_artist, track) => `${track} has been selected for one of our curated playlists.`,
     body: (artist, track) => shell(`
-      <div style="display:inline-block;background:rgba(34,197,94,0.1);color:#16a34a;font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:5px 14px;border-radius:100px;margin-bottom:18px;">Accepted</div>
+      <div style="display:inline-block;background:#e6f6ec;color:#16a34a;font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:5px 14px;border-radius:100px;margin-bottom:18px;">Accepted</div>
       <h1 style="font-size:20px;font-weight:800;text-transform:uppercase;letter-spacing:0.5px;color:#111;margin:0 0 12px;">You're on the playlist</h1>
       <p style="font-size:14px;color:#666;line-height:1.7;margin:0 0 8px;">Hey ${artist},</p>
       <p style="font-size:14px;color:#666;line-height:1.7;margin:0 0 24px;">Good news — <strong style="color:#333;">${track}</strong> has been selected for one of our curated playlists. We'll follow up separately with placement details.</p>
       <p style="font-size:13px;color:#999;line-height:1.6;margin:0;">Thanks for submitting to RADR — we're glad to have you.</p>
-    `),
+    `, { preheader: `${track} has been selected for one of our curated playlists.` }),
+    text: (artist, track) =>
+      `Hey ${artist},\n\nGood news — ${track} has been selected for one of our curated playlists. We'll follow up separately with placement details.\n\nThanks for submitting to RADR — we're glad to have you.\n\nArtist RADR · artistradr.com`,
   },
   rejected: {
     subject: (artist) => `Update on your RADR submission — ${artist}`,
+    preheader: (_artist, track) => `Thanks for sending over ${track}.`,
     body: (artist, track) => shell(`
-      <div style="display:inline-block;background:rgba(0,0,0,0.05);color:#888;font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:5px 14px;border-radius:100px;margin-bottom:18px;">Reviewed</div>
+      <div style="display:inline-block;background:#efeeea;color:#888;font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:5px 14px;border-radius:100px;margin-bottom:18px;">Reviewed</div>
       <h1 style="font-size:20px;font-weight:800;text-transform:uppercase;letter-spacing:0.5px;color:#111;margin:0 0 12px;">Thanks for submitting</h1>
       <p style="font-size:14px;color:#666;line-height:1.7;margin:0 0 8px;">Hey ${artist},</p>
       <p style="font-size:14px;color:#666;line-height:1.7;margin:0 0 24px;">Thanks for sending over <strong style="color:#333;">${track}</strong>. It's not the right fit for our current playlists, but we'd love to hear future releases — our lineup rotates regularly.</p>
       <p style="font-size:13px;color:#999;line-height:1.6;margin:0;">Keep making music. We mean that.</p>
-    `),
+    `, { preheader: `Thanks for sending over ${track}.` }),
+    text: (artist, track) =>
+      `Hey ${artist},\n\nThanks for sending over ${track}. It's not the right fit for our current playlists, but we'd love to hear future releases — our lineup rotates regularly.\n\nKeep making music. We mean that.\n\nArtist RADR · artistradr.com`,
   },
 };
 
@@ -96,6 +78,9 @@ Deno.serve(async (req: Request) => {
     return new Response("No valid recipient", { status: 400 });
   }
 
+  const artistText = oneLine(payload.artistName);
+  const trackText = oneLine(payload.trackName);
+
   const res = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: {
@@ -105,8 +90,9 @@ Deno.serve(async (req: Request) => {
     body: JSON.stringify({
       from: "Artist RADR <hello@artistradr.com>",
       to: [email],
-      subject: template.subject(oneLine(payload.artistName)),
+      subject: template.subject(artistText),
       html: template.body(esc(payload.artistName, 120), esc(payload.trackName, 120)),
+      text: template.text(artistText, trackText),
     }),
   });
 
