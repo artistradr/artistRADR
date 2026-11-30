@@ -1,18 +1,23 @@
-/* Spotlight-only pieces: package cards and the pay summary.
+/* Spotlight-only pieces: the package pricing cards and the pay summary.
    Everything else (layout, cards, fields, buttons, stepper) comes from src/styles/radr-system.css. */
 .sp-area { resize: vertical; line-height: 1.5; }
 
-/* Package cards sit directly on the page, so each one is white with its own border. */
-.sp-pkgs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-bottom: 24px; }
-.sp-pkg { position: relative; display: block; padding: 20px 18px; border: 1px solid rgba(0,0,0,0.1); border-radius: 16px; background: var(--rs-card); font-family: var(--rs-font-body); text-align: left; color: var(--rs-ink); cursor: pointer; transition: border-color 150ms, box-shadow 150ms, transform 150ms; }
-.sp-pkg:hover { border-color: var(--rs-red); background: var(--rs-card); box-shadow: 0 8px 24px rgba(217,79,43,0.12); transform: translateY(-2px); }
-.sp-pkg.active { border-color: var(--rs-red); background: var(--rs-card); box-shadow: 0 0 0 1px var(--rs-red), 0 8px 24px rgba(217,79,43,0.15); }
-.sp-pkg:focus-visible { outline: 2px solid var(--rs-red); outline-offset: 2px; }
-.sp-pkg-tag { position: absolute; top: -9px; right: 12px; padding: 3px 8px; border-radius: 20px; background: var(--rs-red); font-size: 9px; font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; color: #fff; }
-.sp-pkg-name { display: block; font-size: 11px; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; color: var(--rs-ink); }
-.sp-pkg.active .sp-pkg-name { color: var(--rs-red); }
-.sp-pkg-price { display: block; margin: 4px 0 10px; font-family: var(--rs-font-display); font-size: 1.9rem; font-weight: 800; color: var(--rs-ink); }
-.sp-pkg-list { margin: 0; padding-left: 16px; font-size: 12px; line-height: 1.6; color: #666; }
+/* Package pricing cards: equal height, price on top, button, then what's included. */
+.sp-pkgs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; align-items: stretch; margin: 8px 0 18px; }
+.sp-pkg { position: relative; display: flex; flex-direction: column; padding: 28px 22px 24px; border: 1px solid var(--rs-line-strong); border-radius: 16px; background: var(--rs-card); transition: border-color 150ms, box-shadow 150ms, transform 150ms; }
+.sp-pkg:hover { border-color: var(--rs-red); box-shadow: 0 10px 30px rgba(217, 79, 43, 0.12); transform: translateY(-2px); }
+.sp-pkg--featured, .sp-pkg--picked { border-color: var(--rs-red); box-shadow: 0 0 0 1px var(--rs-red), 0 12px 32px rgba(217, 79, 43, 0.14); }
+.sp-pkg-tag { position: absolute; top: -11px; left: 50%; transform: translateX(-50%); padding: 4px 12px; border-radius: 100px; background: var(--rs-red); font-size: 10px; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; white-space: nowrap; color: #fff; }
+.sp-pkg-name { margin: 0 0 6px; font-family: var(--rs-font-display); font-size: 0.8rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--rs-ink); }
+.sp-pkg-blurb { min-height: 58px; margin: 0 0 18px; font-size: 13px; font-weight: 300; line-height: 1.55; color: var(--rs-muted); }
+.sp-pkg-price { display: flex; flex-wrap: wrap; align-items: baseline; margin-bottom: 20px; font-family: var(--rs-font-display); font-size: 2.8rem; font-weight: 800; line-height: 1; color: var(--rs-ink); }
+.sp-pkg-cur { align-self: flex-start; margin: 6px 3px 0 0; font-size: 1.3rem; font-weight: 700; }
+.sp-pkg-unit { flex-basis: 100%; margin-top: 8px; font-family: var(--rs-font-body); font-size: 11px; font-weight: 500; letter-spacing: 0.3px; color: var(--rs-faint); }
+.sp-pkg .rs-btn { margin-bottom: 22px; }
+.sp-pkg-incl { margin-bottom: 12px; padding-top: 18px; border-top: 0.5px solid var(--rs-line); font-size: 10px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: var(--rs-faint); }
+.sp-pkg-list { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; font-size: 13px; line-height: 1.45; color: #444; }
+.sp-pkg-list li { position: relative; padding-left: 26px; }
+.sp-pkg-list li::before { content: "✓"; position: absolute; top: 0; left: 0; width: 17px; height: 17px; border-radius: 50%; background: var(--rs-red-soft); font-size: 10px; font-weight: 800; line-height: 17px; text-align: center; color: var(--rs-red); }
 
 .sp-sum { margin-bottom: 18px; border: 0.5px solid rgba(0,0,0,0.12); border-radius: var(--rs-radius-md); background: var(--rs-bg); }
 .sp-sum-row { display: flex; justify-content: space-between; gap: 16px; padding: 12px 16px; font-size: 13px; }
@@ -22,4 +27,4 @@
 .sp-sum-total span:last-child { font-family: var(--rs-font-display); font-size: 1.2rem; }
 
 @media (prefers-reduced-motion: reduce) { .sp-pkg, .sp-pkg:hover { transition: none; transform: none; } }
-@media (max-width: 900px) { .sp-pkgs { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 900px) { .sp-pkgs { grid-template-columns: minmax(0, 1fr); } .sp-pkg-blurb { min-height: 0; } }

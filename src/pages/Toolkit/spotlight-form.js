@@ -5,19 +5,27 @@ export { verifyPayment } from "../campaigns/payments";
 
 const CHECKOUT_PREFIX = "https://checkout.paystack.com/";
 
+// track: the Spotify track the artist picked (or null). featuredTrackUrl is what gets saved.
 export const EMPTY = {
-  artistName: "", email: "", featuredTrackUrl: "", bio: "",
+  track: null, featuredTrackUrl: "",
+  artistName: "", email: "", bio: "",
   instagramUrl: "", photoUrl: "", otherLinks: "", notes: "",
 };
 
 const isHttps = (v) => !v || v.startsWith("https://");
 
+// Step 2: the song.
+export function validateSong(f) {
+  if (!f.featuredTrackUrl.startsWith("https://open.spotify.com/")) {
+    return "Please choose the song you want featured.";
+  }
+  return null;
+}
+
+// Step 3: the artist details.
 export function validate(f) {
   if (!f.artistName.trim()) return "Please add your artist name.";
   if (!/^\S+@\S+\.\S+$/.test(f.email.trim())) return "Please add a valid email address.";
-  if (!f.featuredTrackUrl.trim().startsWith("https://open.spotify.com/")) {
-    return "Your track link should start with https://open.spotify.com/";
-  }
   if (!f.bio.trim()) return "Please tell us a little about yourself.";
   if (f.bio.length > 1500) return "Your bio is over 1,500 characters. Please shorten it.";
   if (!isHttps(f.instagramUrl.trim()) || !isHttps(f.photoUrl.trim())) {

@@ -7,6 +7,7 @@ export const PACKAGES = [
     name: "RADR Blip",
     price: 50,
     tag: null,
+    blurb: "Get on the radar with a web feature and a playlist placement.",
     offers: ["Web post", "1 Instagram post", "RADR Curated Playlist"],
   },
   {
@@ -14,6 +15,7 @@ export const PACKAGES = [
     name: "RADR Sweep",
     price: 200,
     tag: null,
+    blurb: "Wider reach across the web, Instagram and YouTube.",
     offers: ["Web post", "3 Instagram posts", "YouTube Short", "RADR Curated Playlist"],
   },
   {
@@ -21,6 +23,7 @@ export const PACKAGES = [
     name: "RADR Beacon",
     price: 500,
     tag: "Best value",
+    blurb: "The full RADR treatment, including a feature interview.",
     offers: [
       "Web post & feature interview",
       "5 Instagram posts",

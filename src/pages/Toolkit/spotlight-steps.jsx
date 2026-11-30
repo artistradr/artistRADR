@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
+import Button from "components/radr/Button";
 import { PACKAGES, getPackage } from "./spotlight-packages";
+import { artistNames } from "../campaigns/spotifyTrack";
 import { getRate } from "../campaigns/payments";
 import "./spotlight-steps.css";
 
@@ -13,54 +15,56 @@ function Field({ label, hint, children }) {
   );
 }
 
-function ErrorBox({ error }) {
+export function ErrorBox({ error }) {
   return error ? <div className="rs-error" role="alert">{error}</div> : null;
 }
 
-// Step 1: pick a package.
+// Step 1: pick a package. Each card has its own button, like a standard pricing table.
 export function PlanStep({ plan, onPick, onNext }) {
+  const choose = (id) => { onPick(id); onNext(); };
   return (
     <div className="rs-stage">
-      <h2 className="rs-h2">Pick your package</h2>
-      <p className="rs-p">Every package includes a RADR Curated Playlist placement.</p>
-      <div className="sp-pkgs" role="radiogroup" aria-label="Spotlight package">
-        {PACKAGES.map((p) => (
-          <button
-            key={p.id}
-            type="button"
-            role="radio"
-            aria-checked={plan === p.id}
-            className={`sp-pkg${plan === p.id ? " active" : ""}`}
-            onClick={() => onPick(p.id)}
-          >
-            {p.tag && <span className="sp-pkg-tag">{p.tag}</span>}
-            <span className="sp-pkg-name">{p.name}</span>
-            <span className="sp-pkg-price">${p.price}</span>
-            <ul className="sp-pkg-list">
-              {p.offers.map((o) => <li key={o}>{o}</li>)}
-            </ul>
-          </button>
-        ))}
+      <h2 className="rs-h2">Choose your package</h2>
+      <p className="rs-p">One-time payment. Every package includes a RADR Curated Playlist placement.</p>
+      <div className="sp-pkgs">
+        {PACKAGES.map((p) => {
+          const picked = plan === p.id;
+          return (
+            <article key={p.id} className={`sp-pkg${p.tag ? " sp-pkg--featured" : ""}${picked ? " sp-pkg--picked" : ""}`}>
+              {p.tag && <span className="sp-pkg-tag">{p.tag}</span>}
+              <h3 className="sp-pkg-name">{p.name}</h3>
+              <p className="sp-pkg-blurb">{p.blurb}</p>
+              <div className="sp-pkg-price">
+                <span className="sp-pkg-cur">$</span>{p.price}
+                <span className="sp-pkg-unit">USD · one-time</span>
+              </div>
+              <Button variant={p.tag || picked ? "primary" : "ghost"} aria-pressed={picked} onClick={() => choose(p.id)}>
+                {picked ? "Continue with this package" : `Choose ${p.name.replace("RADR ", "")}`}
+              </Button>
+              <div className="sp-pkg-incl">What&apos;s included</div>
+              <ul className="sp-pkg-list">
+                {p.offers.map((o) => <li key={o}>{o}</li>)}
+              </ul>
+            </article>
+          );
+        })}
       </div>
-      <button type="button" className="rs-btn" onClick={onNext} disabled={!plan}>Continue</button>
+      <p className="rs-hint">Prices are in USD and charged in Naira at today&apos;s rate. Secure payment with Paystack.</p>
     </div>
   );
 }
 
-// Step 2: artist details.
+// Step 3: artist details.
 export function DetailsStep({ form, set, error, onNext }) {
   return (
     <div className="rs-stage">
       <h2 className="rs-h2">Your details</h2>
-      <p className="rs-p">Tell us about you and the track you want featured.</p>
+      <p className="rs-p">Tell us about you so we can feature you properly.</p>
       <Field label="Artist name *">
         <input className="rs-input" value={form.artistName} onChange={set("artistName")} maxLength={120} placeholder="Your artist name" />
       </Field>
       <Field label="Email *">
         <input className="rs-input" type="email" value={form.email} onChange={set("email")} placeholder="your@email.com" />
-      </Field>
-      <Field label="Spotify track link *" hint="The track you want us to feature.">
-        <input className="rs-input" type="url" value={form.featuredTrackUrl} onChange={set("featuredTrackUrl")} placeholder="https://open.spotify.com/track/..." />
       </Field>
       <Field label="About you *" hint={`${form.bio.length}/1500`}>
         <textarea className="rs-input sp-area" rows={5} value={form.bio} onChange={set("bio")} maxLength={1500} placeholder="Who you are, your sound, and what you're working on…" />
@@ -78,15 +82,16 @@ export function DetailsStep({ form, set, error, onNext }) {
         <textarea className="rs-input sp-area" rows={2} value={form.notes} onChange={set("notes")} maxLength={1000} />
       </Field>
       <ErrorBox error={error} />
-      <button type="button" className="rs-btn" onClick={onNext}>Continue to payment</button>
+      <Button onClick={onNext}>Continue to payment</Button>
     </div>
   );
 }
 
-// Step 3: review and pay.
+// Step 4: review and pay.
 export function PayStep({ plan, form, busy, error, onPay }) {
   const pkg = getPackage(plan);
   const [rate, setRate] = useState(null);
+  const song = form.track ? `${form.track.name} · ${artistNames(form.track)}` : form.featuredTrackUrl;
 
   // Display only. The real charge is priced on the server.
   useEffect(() => {
@@ -102,18 +107,18 @@ export function PayStep({ plan, form, busy, error, onPay }) {
       <div className="sp-sum">
         <div className="sp-sum-row"><span>Package</span><span>{pkg.name}</span></div>
         <div className="sp-sum-row"><span>Artist</span><span>{form.artistName}</span></div>
-        <div className="sp-sum-row"><span>Track</span><span>{form.featuredTrackUrl}</span></div>
+        <div className="sp-sum-row"><span>Song</span><span>{song}</span></div>
         <div className="sp-sum-row sp-sum-total"><span>Total</span><span>${pkg.price}</span></div>
       </div>
       {rate && (
         <p className="rs-hint" style={{ marginTop: "-6px", marginBottom: "16px" }}>
-          About ₦{Math.round(pkg.price * rate).toLocaleString()} at today's rate. You are charged in Naira at checkout.
+          About ₦{Math.round(pkg.price * rate).toLocaleString()} at today&apos;s rate. You are charged in Naira at checkout.
         </p>
       )}
       <ErrorBox error={error} />
-      <button type="button" className="rs-btn" onClick={onPay} disabled={busy}>
+      <Button onClick={onPay} disabled={busy}>
         {busy ? "Taking you to Paystack…" : `Pay $${pkg.price} →`}
-      </button>
+      </Button>
     </div>
   );
 }
