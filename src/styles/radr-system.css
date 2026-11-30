@@ -12,6 +12,7 @@
 
   /* Colour */
   --rs-red: #D94F2B;
+  --rs-red-dark: #B83E1F;
   --rs-red-soft: rgba(217, 79, 43, 0.1);
   --rs-cyan: #4DD9D0;
   --rs-green: #22c55e;
@@ -110,18 +111,24 @@
 .rs-label { display: block; margin-bottom: 6px; font-size: 11px; font-weight: 600; letter-spacing: 0.8px; text-transform: uppercase; color: var(--rs-text); }
 .rs-hint { display: block; margin-top: 5px; font-size: 11px; color: var(--rs-faint); }
 .rs-input { width: 100%; padding: 11px 14px; border: 0.5px solid var(--rs-line-strong); border-radius: 10px; background: var(--rs-bg); font-family: var(--rs-font-body); font-size: 13px; color: var(--rs-ink); outline: none; }
-.rs-input:focus { border-color: var(--rs-ink); background: var(--rs-card); }
-.rs-btn { width: 100%; padding: 14px; border: none; border-radius: var(--rs-radius-md); background: var(--rs-ink); font-family: var(--rs-font-body); font-size: 13px; font-weight: 700; letter-spacing: 0.4px; color: #fff; cursor: pointer; transition: opacity 150ms; }
-.rs-btn:hover:not(:disabled) { opacity: 0.87; }
+.rs-input:focus { border-color: var(--rs-red); background: var(--rs-card); }
+
+/* Buttons: RADR red. Every state sets its own background AND text colour,
+   so hover can never leave white text on a white or see-through background. */
+.rs-btn { width: 100%; padding: 14px; border: none; border-radius: var(--rs-radius-md); background: var(--rs-red); font-family: var(--rs-font-body); font-size: 13px; font-weight: 700; letter-spacing: 0.4px; color: #fff; cursor: pointer; transition: background 150ms, border-color 150ms, color 150ms, transform 150ms, box-shadow 150ms; }
+.rs-btn:hover:not(:disabled) { background: var(--rs-red-dark); color: #fff; transform: translateY(-1px); box-shadow: 0 8px 24px rgba(217, 79, 43, 0.3); }
+.rs-btn:active:not(:disabled) { transform: scale(0.98); box-shadow: none; }
 .rs-btn:disabled { opacity: 0.5; cursor: not-allowed; }
-.rs-btn--ghost { border: 0.5px solid rgba(0, 0, 0, 0.12); background: transparent; color: var(--rs-text); }
-.rs-btn:focus-visible, .rs-back:focus-visible { outline: 2px solid var(--rs-ink); outline-offset: 2px; }
+.rs-btn.rs-btn--ghost { border: 0.5px solid rgba(0, 0, 0, 0.14); background: transparent; color: var(--rs-text); }
+.rs-btn.rs-btn--ghost:hover:not(:disabled) { border-color: var(--rs-red); background: var(--rs-red-soft); color: var(--rs-red); box-shadow: none; }
+.rs-btn:focus-visible, .rs-back:focus-visible { outline: 2px solid var(--rs-red); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .rs-btn { transition: none; } .rs-btn:hover:not(:disabled) { transform: none; } }
 .rs-error { margin: 4px 0 14px; padding: 12px 16px; border: 0.5px solid #fecaca; border-radius: 10px; background: #fef2f2; font-size: 12px; line-height: 1.6; color: #dc2626; }
 
 /* Back arrow row at the top of a step card */
 .rs-backbar { display: flex; align-items: center; justify-content: space-between; height: 32px; margin-bottom: 24px; }
-.rs-back { width: 32px; height: 32px; border: 1px solid rgba(0, 0, 0, 0.12); border-radius: 50%; background: #fff; font-size: 15px; line-height: 1; color: #333; cursor: pointer; }
-.rs-back:hover:not(:disabled) { border-color: rgba(0, 0, 0, 0.3); }
+.rs-back { width: 32px; height: 32px; border: 1px solid rgba(0, 0, 0, 0.12); border-radius: 50%; background: #fff; font-size: 15px; line-height: 1; color: #333; cursor: pointer; transition: border-color 150ms, color 150ms; }
+.rs-back:hover:not(:disabled) { border-color: var(--rs-red); color: var(--rs-red); }
 .rs-back:disabled { opacity: 0.5; cursor: default; }
 .rs-back--empty { border-color: transparent; background: transparent; cursor: default; }
 .rs-saved { font-size: 11px; color: var(--rs-faint); }
