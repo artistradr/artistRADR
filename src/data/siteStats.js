@@ -17,5 +17,4 @@ export const SITE_STATS = {
   artistsDiscovered: { value: "10K+", label: "Artists Discovered" },
   monthlyListeners:  { value: "50K+", label: "Monthly Listeners" },
   curatedPlaylists:  { value: "200+", label: "Curated Playlists" },
-  creatorRating:     { value: "5 ★",  label: "Creator Rating" },
 };

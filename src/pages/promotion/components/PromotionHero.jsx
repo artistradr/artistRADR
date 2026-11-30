@@ -20,7 +20,6 @@ function PromotionHero() {
   const trustStats = [
     SITE_STATS.artistsDiscovered,
     SITE_STATS.curatedPlaylists,
-    SITE_STATS.creatorRating,
   ];
 
   return (

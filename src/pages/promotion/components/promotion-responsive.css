@@ -16,7 +16,7 @@
   .promo-hero { padding: 28px 0 44px; }
   .promo-hero-platforms { gap: 10px; }
   .promo-hero-platforms > div { padding: 18px 14px !important; }
-  .promo-hero-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 28px; padding-top: 24px; }
+  .promo-hero-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 28px; padding-top: 24px; }
   .promo-actions { flex-direction: column; gap: 10px; }
   .promo-actions > a { justify-content: center; }
   .promo-card { padding: 24px 20px !important; }
