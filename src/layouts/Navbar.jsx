@@ -3,6 +3,9 @@ import { Link, useLocation, useNavigate } from "react-router-dom";
 import PropTypes from "prop-types";
 import { useSupabaseAuth } from "context/SupabaseAuthContext";
 import radrLogo from "../assets/radr-logo.png";
+import NavSearch, { SearchIcon } from "components/search/NavSearch";
+import MobileNavItem from "./MobileNavItem";
+import "./navbar.css";
 
 function Navbar({ routes = [], action = null }) {
   const [dropdownAnchor, setDropdownAnchor] = useState(null);
@@ -10,6 +13,7 @@ function Navbar({ routes = [], action = null }) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
   const [showSearch, setShowSearch] = useState(true);
+  const [searchOpen, setSearchOpen] = useState(false); // the search panel on smaller screens
   const [scrolled, setScrolled] = useState(false);
   const closeTimer = useRef(null);
   const navRef = useRef(null);
@@ -23,8 +27,8 @@ function Navbar({ routes = [], action = null }) {
     const checkSize = () => {
       const w = window.innerWidth;
       setIsMobile(w < 1200);
-      // Decorative search hides earlier than the mobile breakpoint so it
-      // never collides with nav links + CTA + avatar on medium desktops.
+      // Below this width the search box becomes an icon, so it never
+      // collides with nav links + CTA + avatar on medium desktops.
       setShowSearch(w >= 1300);
       if (w >= 1200) setMobileOpen(false);
     };
@@ -41,17 +45,19 @@ function Navbar({ routes = [], action = null }) {
   // Close the mobile menu the moment the page changes.
   useEffect(() => {
     setMobileOpen(false);
+    setSearchOpen(false);
   }, [location.pathname]);
 
-  // While the mobile menu is open: a press anywhere outside the navbar, or
+  // While the mobile menu or search panel is open: a press anywhere outside the navbar, or
   // the Escape key, closes it immediately.
   useEffect(() => {
-    if (!mobileOpen) return undefined;
+    if (!mobileOpen && !searchOpen) return undefined;
+    const close = () => { setMobileOpen(false); setSearchOpen(false); };
     const onPress = (e) => {
-      if (navRef.current && !navRef.current.contains(e.target)) setMobileOpen(false);
+      if (navRef.current && !navRef.current.contains(e.target)) close();
     };
     const onKey = (e) => {
-      if (e.key === "Escape") setMobileOpen(false);
+      if (e.key === "Escape") close();
     };
     document.addEventListener("pointerdown", onPress);
     document.addEventListener("keydown", onKey);
@@ -59,7 +65,7 @@ function Navbar({ routes = [], action = null }) {
       document.removeEventListener("pointerdown", onPress);
       document.removeEventListener("keydown", onKey);
     };
-  }, [mobileOpen]);
+  }, [mobileOpen, searchOpen]);
 
   // Swipe up on the open menu to close it. If the menu itself is scrollable,
   // it only closes once the list has reached the bottom, so scrolling still works.
@@ -114,164 +120,16 @@ function Navbar({ routes = [], action = null }) {
   const anchorRect = dropdownAnchor?.getBoundingClientRect?.() ?? null;
 
   const closeMobile = () => setMobileOpen(false);
+  const panelSearch = searchOpen && (isMobile || !showSearch);
+  const searchButton = (
+    <button type="button" className="radr-hamburger" aria-label={panelSearch ? "Close search" : "Search"} aria-expanded={panelSearch}
+      onClick={() => { setMobileOpen(false); setSearchOpen((p) => !p); }}>
+      <SearchIcon size={15} />
+    </button>
+  );
 
   return (
     <>
-      <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
-
-        .radr-navbar {
-          font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-        }
-
-        /* ── Nav links ── */
-        .radr-nav-link {
-          position: relative; display: inline-flex; align-items: center; gap: 5px;
-          padding: 7px 12px; border-radius: 10px; text-decoration: none; cursor: pointer;
-          color: rgba(245,245,245,0.82); font-size: 13px; font-weight: 500; letter-spacing: -0.1px;
-          transition: background 220ms ease, color 220ms ease;
-          white-space: nowrap; user-select: none; background: transparent; border: none; font-family: inherit;
-        }
-        .radr-nav-link:hover { background: rgba(255,255,255,0.06); color: #F5F5F5; }
-        .radr-nav-link:focus-visible { outline: 2px solid #FF542E; outline-offset: 2px; }
-        .radr-nav-link::after {
-          content: ''; position: absolute; bottom: 1px; left: 12px; right: 12px;
-          height: 2px; border-radius: 2px;
-          background: #FF542E;
-          box-shadow: 0 0 10px 1px rgba(255,84,46,0.55);
-          transform: scaleX(0); transition: transform 220ms cubic-bezier(0.4,0,0.2,1); transform-origin: center;
-        }
-        .radr-nav-link.active { color: #F5F5F5; }
-        .radr-nav-link.active::after { transform: scaleX(1); }
-        .radr-nav-caret { opacity: 0.5; transition: transform 220ms ease; }
-        .radr-nav-link:hover .radr-nav-caret { opacity: 0.85; }
-
-        /* ── Search (decorative) ── */
-        .radr-search {
-          display: flex; align-items: center; gap: 8px;
-          background: rgba(255,255,255,0.05);
-          border: 1px solid rgba(255,255,255,0.10);
-          border-radius: 10px; padding: 6px 12px 6px 10px;
-          min-width: 210px; max-width: 240px;
-          transition: background 220ms ease, border-color 220ms ease;
-        }
-        .radr-search:focus-within { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.18); }
-        .radr-search svg { flex-shrink: 0; color: rgba(255,255,255,0.5); }
-        .radr-search input {
-          background: transparent; border: none; outline: none; width: 100%;
-          font-family: inherit; font-size: 12px; font-weight: 400; letter-spacing: -0.1px;
-          color: #F5F5F5;
-        }
-        .radr-search input::placeholder { color: rgba(255,255,255,0.42); }
-
-        /* ── CTA ── */
-        .radr-cta {
-          display: inline-flex; align-items: center; gap: 6px; margin-left: 4px;
-          background: linear-gradient(135deg, #FF542E 0%, #D94F2B 100%);
-          color: #fff !important; padding: 8px 15px; border-radius: 10px;
-          font-size: 12.5px; font-weight: 600; text-decoration: none; letter-spacing: -0.1px;
-          box-shadow: 0 4px 18px rgba(255,84,46,0.30);
-          transition: box-shadow 220ms ease, transform 180ms ease; white-space: nowrap; border: none; cursor: pointer;
-        }
-        .radr-cta:hover { transform: translateY(-1px); box-shadow: 0 6px 22px rgba(255,84,46,0.42); }
-        .radr-cta:focus-visible { outline: 2px solid #FF542E; outline-offset: 2px; }
-        .radr-cta svg { transition: transform 180ms ease; }
-        .radr-cta:hover svg { transform: translateX(2px); }
-
-        .radr-signin-link {
-          display: inline-flex; align-items: center; padding: 7px 12px; border-radius: 10px;
-          font-size: 13px; font-weight: 500; color: rgba(245,245,245,0.82); text-decoration: none;
-          margin-left: 2px; transition: background 220ms ease, color 220ms ease; font-family: inherit;
-        }
-        .radr-signin-link:hover { background: rgba(255,255,255,0.06); color: #F5F5F5; }
-
-        /* ── Dropdown / mega-menu ── */
-        .radr-dropdown {
-          position: fixed; z-index: 300;
-          background: rgba(15,15,15,0.94);
-          backdrop-filter: blur(24px) saturate(150%);
-          -webkit-backdrop-filter: blur(24px) saturate(150%);
-          border: 1px solid rgba(255,255,255,0.10); border-radius: 14px; padding: 6px;
-          min-width: 250px; box-shadow: 0 20px 50px rgba(0,0,0,0.45);
-          animation: radrFadeIn 200ms cubic-bezier(0.4,0,0.2,1) forwards;
-        }
-        @keyframes radrFadeIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
-
-        .radr-dropdown-item {
-          display: flex; flex-direction: column; gap: 2px; padding: 9px 12px;
-          border-radius: 10px; text-decoration: none;
-          font-size: 13px; font-weight: 500; transition: background 180ms ease;
-          cursor: pointer; width: 100%; box-sizing: border-box; background: transparent; border: none;
-          font-family: inherit; text-align: left; color: rgba(245,245,245,0.88);
-        }
-        .radr-dropdown-item:hover { background: rgba(255,84,46,0.10); color: #F5F5F5; }
-        .radr-dropdown-item:focus-visible { outline: 2px solid #FF542E; outline-offset: -2px; }
-        .radr-dropdown-item-desc { font-size: 11.5px; font-weight: 400; color: rgba(255,255,255,0.48); }
-        .radr-dropdown-item:hover .radr-dropdown-item-desc { color: rgba(255,255,255,0.62); }
-
-        /* ── "New" tag next to a link ── */
-        .radr-badge {
-          display: inline-flex; align-items: center; margin-left: 8px; padding: 2px 7px;
-          border-radius: 999px; font-size: 9.5px; font-weight: 700; letter-spacing: 0.6px;
-          text-transform: uppercase; color: #fff; vertical-align: middle;
-          background: linear-gradient(135deg, #FF542E 0%, #D94F2B 100%);
-        }
-
-
-        /* ── Mobile ── */
-        .radr-mobile-item {
-          display: flex; align-items: center; padding: 11px 14px; border-radius: 10px;
-          text-decoration: none; color: #F5F5F5; font-size: 14px; font-weight: 500;
-          transition: background 180ms ease; cursor: pointer;
-        }
-        .radr-mobile-item:hover { background: rgba(255,255,255,0.06); }
-        .radr-mobile-child {
-          display: flex; align-items: center; padding: 9px 14px 9px 26px; border-radius: 10px;
-          text-decoration: none; color: rgba(255,255,255,0.6); font-size: 13px; transition: background 180ms ease;
-        }
-        .radr-mobile-child:hover { background: rgba(255,255,255,0.06); color: #F5F5F5; }
-
-        .radr-hamburger {
-          display: flex; align-items: center; justify-content: center;
-          width: 34px; height: 34px; border-radius: 10px; cursor: pointer; color: #F5F5F5;
-          transition: background 180ms ease; border: 1px solid rgba(255,255,255,0.14); background: rgba(255,255,255,0.04);
-        }
-        .radr-hamburger:hover { background: rgba(255,255,255,0.09); }
-        .radr-hamburger:focus-visible { outline: 2px solid #FF542E; outline-offset: 2px; }
-
-        /* One smooth height animation used for the whole mobile menu and for
-           each dropdown inside it, so everything flows down inside the navbar
-           instead of opening as a separate panel. */
-        .radr-collapse {
-          display: grid; grid-template-rows: 0fr; opacity: 0; visibility: hidden;
-          transition: grid-template-rows 300ms cubic-bezier(0.4,0,0.2,1), opacity 220ms ease, visibility 0s linear 300ms;
-        }
-        .radr-collapse.open {
-          grid-template-rows: 1fr; opacity: 1; visibility: visible;
-          transition: grid-template-rows 300ms cubic-bezier(0.4,0,0.2,1), opacity 260ms ease 60ms, visibility 0s;
-        }
-        .radr-collapse > .radr-collapse-inner { overflow: hidden; min-height: 0; }
-
-        .radr-mobile-scroll {
-          max-height: calc(100vh - 100px); max-height: calc(100dvh - 100px);
-          overflow-y: auto; overscroll-behavior: contain; padding: 2px 0 10px;
-        }
-
-        .radr-mobile-divider { height: 1px; background: rgba(255,255,255,0.08); margin: 8px 6px; }
-
-        /* ── Avatar ── */
-        .radr-avatar-btn {
-          width: 32px; height: 32px; border-radius: 50%;
-          background: #16181A;
-          color: #F5F5F5 !important; display: inline-flex; align-items: center; justify-content: center;
-          font-size: 12.5px; font-weight: 700; cursor: pointer; flex-shrink: 0;
-          border: 1.5px solid rgba(255,84,46,0.55);
-          box-shadow: 0 0 14px rgba(255,84,46,0.25);
-          text-decoration: none; transition: transform 180ms ease, box-shadow 180ms ease;
-        }
-        .radr-avatar-btn:hover { transform: scale(1.03); box-shadow: 0 0 18px rgba(255,84,46,0.4); }
-        .radr-avatar-btn:focus-visible { outline: 2px solid #FF542E; outline-offset: 2px; }
-      `}</style>
 
       <nav
         ref={navRef}
@@ -288,7 +146,7 @@ function Navbar({ routes = [], action = null }) {
             : scrolled ? "calc(100% - 2rem)" : "calc(100% - 3rem)",
           maxWidth: "1180px",
           zIndex: 200,
-          background: scrolled || mobileOpen ? "rgba(7,9,10,0.9)" : "rgba(10,12,14,0.72)",
+          background: scrolled || mobileOpen || panelSearch ? "rgba(7,9,10,0.9)" : "rgba(10,12,14,0.72)",
           backdropFilter: scrolled ? "blur(28px) saturate(160%)" : "blur(24px) saturate(150%)",
           WebkitBackdropFilter: scrolled ? "blur(28px) saturate(160%)" : "blur(24px) saturate(150%)",
           borderRadius: "16px",
@@ -334,16 +192,7 @@ function Navbar({ routes = [], action = null }) {
                 })}
               </div>
 
-              {/* Search — decorative only, no backend wired up */}
-              {showSearch && (
-                <div className="radr-search">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-                    <circle cx="11" cy="11" r="7" />
-                    <line x1="21" y1="21" x2="16.65" y2="16.65" />
-                  </svg>
-                  <input type="text" placeholder="Search articles, artists, topics…" aria-label="Search" />
-                </div>
-              )}
+              {showSearch ? <NavSearch routes={navRoutes} user={user} /> : searchButton}
 
               {/* Auth area */}
               {user ? (
@@ -381,8 +230,9 @@ function Navbar({ routes = [], action = null }) {
 
           {/* Mobile right side — just the menu button (profile lives inside the menu) */}
           {isMobile && (
-            <div style={{ display: "flex", alignItems: "center" }}>
-              <button className="radr-hamburger" onClick={() => setMobileOpen((p) => !p)} aria-label={mobileOpen ? "Close menu" : "Open menu"} aria-expanded={mobileOpen}>
+            <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+              {searchButton}
+              <button className="radr-hamburger" onClick={() => { setSearchOpen(false); setMobileOpen((p) => !p); }} aria-label={mobileOpen ? "Close menu" : "Open menu"} aria-expanded={mobileOpen}>
                 {mobileOpen
                   ? <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><polyline points="6 15 12 9 18 15"/></svg>
                   : <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"><line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="17" x2="21" y2="17"/></svg>
@@ -391,6 +241,8 @@ function Navbar({ routes = [], action = null }) {
             </div>
           )}
         </div>
+
+        {panelSearch && <NavSearch panel routes={navRoutes} user={user} onClose={() => setSearchOpen(false)} />}
 
         {/* Mobile menu — part of the navbar itself, flows down from the bar */}
         {isMobile && (
@@ -458,46 +310,9 @@ function Navbar({ routes = [], action = null }) {
   );
 }
 
-function MobileNavItem({ name, route, href, collapse, onClose }) {
-  const [open, setOpen] = useState(false);
-  if (collapse) {
-    return (
-      <div>
-        <div className="radr-mobile-item" onClick={() => setOpen((p) => !p)} style={{ justifyContent: "space-between" }} role="button" tabIndex={0} aria-expanded={open}
-          onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") setOpen((p) => !p); }}>
-          <span>{name}</span>
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"
-            style={{ transform: open ? "rotate(180deg)" : "rotate(0deg)", transition: "transform 300ms cubic-bezier(0.4,0,0.2,1)", opacity: 0.55 }}>
-            <polyline points="6 9 12 15 18 9"/>
-          </svg>
-        </div>
-        <div className={`radr-collapse${open ? " open" : ""}`}>
-          <div className="radr-collapse-inner">
-            {collapse.map((child) =>
-              child.href
-                ? <a key={child.name} href={child.href} target="_blank" rel="noreferrer" className="radr-mobile-child" onClick={onClose}>{child.name}{child.badge && <span className="radr-badge">{child.badge}</span>}</a>
-                : <Link key={child.name} to={child.route || "/"} className="radr-mobile-child" onClick={onClose}>{child.name}{child.badge && <span className="radr-badge">{child.badge}</span>}</Link>
-            )}
-          </div>
-        </div>
-      </div>
-    );
-  }
-  if (href) return <a href={href} target="_blank" rel="noreferrer" className="radr-mobile-item" onClick={onClose}>{name}</a>;
-  return <Link to={route || "/"} className="radr-mobile-item" onClick={onClose}>{name}</Link>;
-}
-
 Navbar.propTypes = {
   routes: PropTypes.arrayOf(PropTypes.object).isRequired,
   action: PropTypes.shape({ type: PropTypes.oneOf(["internal", "external"]), route: PropTypes.string, label: PropTypes.string }),
-};
-
-MobileNavItem.propTypes = {
-  name: PropTypes.string.isRequired,
-  route: PropTypes.string,
-  href: PropTypes.string,
-  collapse: PropTypes.array,
-  onClose: PropTypes.func,
 };
 
 export default Navbar;
