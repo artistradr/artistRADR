@@ -1,22 +1,53 @@
 /* ══ RADR "account required" gate (rs-access-*) ══
-   Part of the Artist RADR design system; uses the tokens in radr-system.css.
-   The full-screen layer (.rs-gate, .rs-gate-bg) comes from radr-auth.css.
-   Loaded by src/components/radr/AccessGate.jsx. */
+   Laid out like the Sign In and Register pages (pages/Auth/AuthLayout.css): the message and
+   buttons centred in the left column, the brand copy on the right, one continuous background.
+   Uses the tokens in radr-system.css. The full-screen layer (.rs-gate, .rs-gate-bg) comes from
+   radr-auth.css. Loaded by src/components/radr/AccessGate.jsx. */
 
-.rs-access { position: relative; z-index: 1; box-sizing: border-box; flex-shrink: 0; width: 100%; max-width: 460px; padding: 40px 36px 26px; border: 0.5px solid var(--rs-line); border-radius: 24px; background: var(--rs-card); box-shadow: 0 24px 60px rgba(0, 0, 0, 0.13); text-align: center; font-family: var(--rs-font-body); animation: rs-fade-up 320ms ease both; }
-.rs-access-icon { display: flex; align-items: center; justify-content: center; width: 56px; height: 56px; margin: 0 auto 18px; border-radius: 16px; background: var(--rs-ink); color: #fff; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15); }
-.rs-access-kicker { display: inline-flex; align-items: center; gap: 7px; margin-bottom: 14px; padding: 5px 14px; border: 0.5px solid var(--rs-red-soft); border-radius: 100px; background: var(--rs-red-soft); font-size: 10px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--rs-red); }
-.rs-access-kicker span { width: 5px; height: 5px; border-radius: 50%; background: var(--rs-red); }
-.rs-access-title { margin: 0 0 10px; font-family: var(--rs-font-display); font-size: 1.6rem; font-weight: 800; line-height: 1.1; letter-spacing: 1px; text-transform: uppercase; color: var(--rs-ink); }
-.rs-access-text { max-width: 360px; margin: 0 auto 22px; font-size: 14px; font-weight: 300; line-height: 1.7; color: var(--rs-text); }
-.rs-access-points { margin: 0 0 24px; padding: 16px 20px; border-radius: 14px; background: var(--rs-bg); text-align: left; }
+/* Page gate: the whole screen, a solid wash over the blurred page behind. */
+.rs-gate--access { display: block; padding: 0; }
+.rs-gate--access .rs-gate-bg { background: rgba(250, 249, 246, 0.94); backdrop-filter: blur(14px); }
+
+.rs-access { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr); min-height: 100%; font-family: var(--rs-font-body); animation: rs-fade-up 320ms ease both; }
+
+/* ---- Left: message and buttons ---- */
+.rs-access-main { display: flex; flex-direction: column; align-items: center; justify-content: center; box-sizing: border-box; padding: 110px 1.5rem 56px; }
+.rs-access-box { width: 100%; max-width: 380px; text-align: center; }
+.rs-access-icon { display: flex; align-items: center; justify-content: center; width: 52px; height: 52px; margin: 0 auto 20px; border-radius: 16px; background: var(--rs-ink); color: #fff; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15); }
+.rs-access-title { margin: 0 0 8px; font-family: var(--rs-font-display); font-size: 2rem; font-weight: 800; line-height: 1.1; letter-spacing: 0.5px; text-transform: uppercase; color: var(--rs-ink); }
+.rs-access-text { margin: 0 0 28px; font-size: 14px; line-height: 1.6; color: var(--rs-muted); }
 .rs-access-actions { display: flex; flex-direction: column; gap: 10px; }
-.rs-access-skip { margin-top: 16px; padding: 6px 10px; border: 0; background: none; font-family: var(--rs-font-body); font-size: 13px; font-weight: 600; color: var(--rs-muted); cursor: pointer; transition: color 150ms; }
-.rs-access-skip:hover { color: var(--rs-ink); text-decoration: underline; }
-.rs-access-skip:focus-visible { outline: 2px solid var(--rs-red); outline-offset: 2px; border-radius: 6px; }
+.rs-access-foot { margin: 28px 0 0; padding-top: 20px; border-top: 0.5px solid var(--rs-line-strong); font-size: 13px; color: var(--rs-muted); }
+.rs-access-foot .rs-auth-link { font-size: 13px; }
 
-@media (max-width: 480px) {
-  .rs-access { padding: 32px 22px 20px; border-radius: 20px; }
-  .rs-access-title { font-size: 1.4rem; }
+/* ---- Right: brand copy (desktop only) ---- */
+.rs-access-aside { display: none; }
+.rs-access-kicker { font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--rs-red); }
+.rs-access-heading { margin: 14px 0 16px; font-family: var(--rs-font-display); font-size: clamp(2.2rem, 3.2vw, 3.4rem); font-weight: 800; line-height: 1.05; letter-spacing: 0.5px; text-transform: uppercase; color: var(--rs-ink); }
+.rs-access-lede { max-width: 420px; margin: 0 0 30px; font-size: 15px; line-height: 1.7; color: var(--rs-text); }
+.rs-access-points { display: grid; gap: 14px; max-width: 420px; margin: 0; padding: 0; list-style: none; }
+.rs-access-points li { position: relative; padding-left: 28px; font-size: 14px; line-height: 1.5; color: var(--rs-ink); }
+.rs-access-points li::before { content: "✓"; position: absolute; top: 0; left: 0; font-weight: 700; color: var(--rs-red); }
+
+@media (min-width: 900px) {
+  .rs-access { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .rs-access-main { padding: 120px 48px 64px; }
+  .rs-access-aside { display: flex; flex-direction: column; justify-content: center; box-sizing: border-box; padding: 120px 72px 64px 48px; }
+}
+
+/* ---- Pop-up (requireAuth): the same two columns inside a dismissible card ---- */
+.rs-gate--modal.rs-gate--access { display: flex; align-items: flex-start; justify-content: center; box-sizing: border-box; padding: 80px var(--rs-gutter) var(--rs-gutter); }
+.rs-gate--modal.rs-gate--access .rs-gate-bg { background: rgba(0, 0, 0, 0.5); backdrop-filter: blur(6px); }
+.rs-access--card { flex-shrink: 0; width: 100%; max-width: 880px; min-height: 0; overflow: hidden; border: 0.5px solid var(--rs-line); border-radius: 24px; background: var(--rs-card); box-shadow: 0 24px 60px rgba(0, 0, 0, 0.13); }
+.rs-access--card .rs-access-main { padding: 44px 24px; }
+.rs-access--card .rs-access-title { font-size: 1.7rem; }
+.rs-access--card .rs-access-heading { font-size: clamp(1.7rem, 3vw, 2.3rem); }
+@media (min-width: 760px) {
+  .rs-access--card { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); max-width: 880px; }
+  .rs-access--card .rs-access-main { padding: 48px 40px; }
+  .rs-access--card .rs-access-aside { display: flex; flex-direction: column; justify-content: center; box-sizing: border-box; padding: 48px 44px; border-left: 0.5px solid var(--rs-line); background: var(--rs-bg); }
+}
+@media (max-width: 899px) and (min-width: 760px) {
+  .rs-access:not(.rs-access--card) .rs-access-aside { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .rs-access { animation: none; } }
