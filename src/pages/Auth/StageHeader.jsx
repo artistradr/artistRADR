@@ -1,9 +1,8 @@
 import PropTypes from "prop-types";
-import StepDots from "./StepDots";
+import StepDots from "components/radr/StepDots";
 
-// Top row of a step flow: a back arrow (after the first stage) and, unless the page shows
-// the stepper somewhere else (showDots={false}), the progress dots.
-export default function StageHeader({ step, total, onBack, disabled = false, showDots = true }) {
+// Top row of the modal: a back arrow (after the first stage) and progress dots.
+export default function StageHeader({ step, total, onBack, disabled = false }) {
   return (
     <div className="auth-stagebar">
       {step > 0 ? (
@@ -11,7 +10,7 @@ export default function StageHeader({ step, total, onBack, disabled = false, sho
       ) : (
         <span className="auth-back auth-back--empty" aria-hidden="true" />
       )}
-      {showDots && <StepDots step={step} total={total} />}
+      <StepDots step={step} total={total} />
     </div>
   );
 }
@@ -21,5 +20,4 @@ StageHeader.propTypes = {
   total: PropTypes.number.isRequired,
   onBack: PropTypes.func.isRequired,
   disabled: PropTypes.bool,
-  showDots: PropTypes.bool,
 };
