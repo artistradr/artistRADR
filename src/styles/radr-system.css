@@ -40,12 +40,14 @@
 
 /* ── Page ───────────────────────────────────────────────── */
 .rs-page { position: relative; display: flex; flex-direction: column; min-height: 100vh; background: var(--rs-bg); font-family: var(--rs-font-body); animation: rs-fade-up 400ms ease both; }
-.rs-wrap { max-width: var(--rs-max); margin: 0 auto; padding: 0 var(--rs-gutter); }
-.rs-body { display: grid; grid-template-columns: 1fr var(--rs-aside); gap: var(--rs-gap); align-items: start; padding-bottom: 100px; }
-@media (max-width: 900px) { .rs-body { grid-template-columns: 1fr; gap: 40px; } }
+/* The page is a flex column, and auto side margins stop a flex item from stretching.
+   width: 100% makes every block (header and body) fill to the same --rs-max limit. */
+.rs-wrap { box-sizing: border-box; width: 100%; max-width: var(--rs-max); margin: 0 auto; padding: 0 var(--rs-gutter); }
+.rs-body { display: grid; grid-template-columns: minmax(0, 1fr) var(--rs-aside); gap: var(--rs-gap); align-items: start; padding-bottom: 100px; }
+@media (max-width: 900px) { .rs-body { grid-template-columns: minmax(0, 1fr); gap: 40px; } }
 
 /* ── Masthead: title left; description, stepper and percentage right ── */
-.rs-masthead { max-width: var(--rs-max); margin: 0 auto; padding: 110px var(--rs-gutter) 0; }
+.rs-masthead { box-sizing: border-box; width: 100%; max-width: var(--rs-max); margin: 0 auto; padding: 110px var(--rs-gutter) 0; }
 .rs-masthead-inner { margin-bottom: 40px; padding-bottom: 28px; border-bottom: 0.5px solid rgba(0, 0, 0, 0.1); }
 .rs-masthead-row { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px; }
 .rs-eyebrow { margin-bottom: 8px; font-size: 10px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: var(--rs-red); }
