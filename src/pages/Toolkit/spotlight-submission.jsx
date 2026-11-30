@@ -2,11 +2,7 @@ import { useState, useEffect, useRef } from "react";
 import { supabase } from "../../supabaseClient";
 import { useSupabaseAuth } from "context/SupabaseAuthContext";
 import { useAuthGate } from "context/AuthGateContext";
-import Navbar from "layouts/Navbar";
-import Footer from "layouts/Footer";
-import routes from "routes";
-import StageHeader from "pages/Auth/StageHeader";
-import "pages/Auth/AuthLayout.css"; // back arrow and stepper dots (the RADR step style)
+import PageShell from "components/radr/PageShell";
 import SpotlightMasthead from "./SpotlightMasthead";
 import { SpotlightHowItWorks, SpotlightSidePanel } from "./SpotlightInfo";
 import { PlanStep, DetailsStep, PayStep } from "./spotlight-steps";
@@ -28,6 +24,8 @@ const RESULTS = {
   pending: ["Still confirming", "Your payment hasn't been confirmed yet. This can take a minute."],
   failed: ["Payment didn't go through", "You have not been charged for this attempt. Your details are saved, so you can try again."],
 };
+
+const NARROW = { maxWidth: "260px", margin: "0 auto" };
 
 export default function SpotlightSubmissionPage() {
   const { user, loading: authLoading } = useSupabaseAuth();
@@ -161,33 +159,39 @@ export default function SpotlightSubmissionPage() {
   let card;
   if (isGuest) {
     card = (
-      <div className="sp-center">
-        <div className="sp-step-title">Members only</div>
-        <p className="sp-step-text">Create a free RADR account or sign in to pick a package. Your progress is saved as you go.</p>
+      <div className="rs-center">
+        <h2 className="rs-h2">Members only</h2>
+        <p className="rs-p">Create a free RADR account or sign in to pick a package. Your progress is saved as you go.</p>
         <div style={{ display: "flex", flexDirection: "column", gap: "10px", maxWidth: "320px", margin: "0 auto" }}>
-          <button className="sp-btn" onClick={() => openAuth("register")}>Create Free Account</button>
-          <button className="sp-btn ghost" onClick={() => openAuth("signin")}>Sign In</button>
+          <button type="button" className="rs-btn" onClick={() => openAuth("register")}>Create Free Account</button>
+          <button type="button" className="rs-btn rs-btn--ghost" onClick={() => openAuth("signin")}>Sign In</button>
         </div>
       </div>
     );
   } else if (result) {
     const [title, text] = RESULTS[result] || RESULTS.pending;
     card = (
-      <div className="sp-center">
-        <div className="sp-step-title">{title}</div>
-        <p className="sp-step-text">{text}</p>
-        {result === "paid" && <button className="sp-btn ghost" style={{ maxWidth: "260px" }} onClick={startOver}>Submit another artist</button>}
-        {result === "pending" && <button className="sp-btn ghost" style={{ maxWidth: "260px" }} onClick={() => check(reference)}>Check again</button>}
-        {result === "failed" && <button className="sp-btn" style={{ maxWidth: "260px" }} onClick={() => setResult(null)}>Try again</button>}
+      <div className="rs-center">
+        <h2 className="rs-h2">{title}</h2>
+        <p className="rs-p">{text}</p>
+        {result === "paid" && <button type="button" className="rs-btn rs-btn--ghost" style={NARROW} onClick={startOver}>Submit another artist</button>}
+        {result === "pending" && <button type="button" className="rs-btn rs-btn--ghost" style={NARROW} onClick={() => check(reference)}>Check again</button>}
+        {result === "failed" && <button type="button" className="rs-btn" style={NARROW} onClick={() => setResult(null)}>Try again</button>}
       </div>
     );
   } else if (!ready) {
-    card = <p className="sp-step-text" style={{ margin: 0 }}>Loading…</p>;
+    card = <p className="rs-p" style={{ margin: 0 }}>Loading…</p>;
   } else {
     card = (
       <>
-        <StageHeader step={step} total={3} onBack={() => go(step - 1)} disabled={busy} showDots={false} />
-        <div className="sp-saved" aria-live="polite">{saved ? "Draft saved" : ""}</div>
+        <div className="rs-backbar">
+          {step > 0 ? (
+            <button type="button" className="rs-back" onClick={() => go(step - 1)} disabled={busy} aria-label="Back">←</button>
+          ) : (
+            <span className="rs-back rs-back--empty" aria-hidden="true" />
+          )}
+          <span className="rs-saved" aria-live="polite">{saved ? "Draft saved" : ""}</span>
+        </div>
         {step === 0 && <PlanStep plan={plan} onPick={setPlan} onNext={() => go(1)} />}
         {step === 1 && <DetailsStep form={form} set={set} error={error} onNext={toPayment} />}
         {step === 2 && <PayStep plan={plan} form={form} busy={busy} error={error} onPay={pay} />}
@@ -196,22 +200,20 @@ export default function SpotlightSubmissionPage() {
   }
 
   return (
-    <div className="sp-page">
-      <Navbar routes={routes} action={{ type: "internal", route: "/submit-spotlight", label: "Get Featured" }} />
-
+    <PageShell navAction={{ type: "internal", route: "/submit-spotlight", label: "Get Featured" }}>
       <SpotlightMasthead step={step} total={3} done={result === "paid"} />
 
-      <div className="sp-wrap sp-body">
+      <div className="rs-wrap rs-body">
         <div>
           <SpotlightHowItWorks />
-          <div className="sp-card">{card}</div>
+          <div className="rs-card">{card}</div>
         </div>
 
         <div>
           <SpotlightSidePanel step={step} done={result === "paid"} user={user} />
           {user && mine.length > 0 && (
-            <div className="sp-card" style={{ padding: "24px", marginTop: "16px" }}>
-              <div className="sp-side-title">Your submissions</div>
+            <div className="rs-card rs-card--tight rs-card--stacked">
+              <div className="rs-panel-title">Your submissions</div>
               {mine.map((s) => {
                 const [label, color] = STATUS[s.status] || [s.status, "#555"];
                 return (
@@ -228,8 +230,6 @@ export default function SpotlightSubmissionPage() {
           )}
         </div>
       </div>
-
-      <Footer />
-    </div>
+    </PageShell>
   );
 }
