@@ -1,14 +1,5 @@
 // Playlist-only styles. Page layout, masthead, step indicator, side panel and the shared
-// look (cards, buttons, fields) live in the design system: src/styles/radr-system.css.
-export const LOCK_CSS = `
-  @keyframes lockFadeUp { from{opacity:0;transform:translateY(12px)} to{opacity:1;transform:translateY(0)} }
-  .lock-overlay { position:fixed;inset:0;z-index:100;display:flex;align-items:flex-start;justify-content:center;padding:90px 1.5rem 1.5rem;overflow-y:auto; }
-  .lock-blur-bg { position:fixed;inset:0;background:rgba(247,246,243,0.75);backdrop-filter:blur(14px); }
-  .lock-card { position:relative;background:white;border-radius:24px;padding:40px 36px;max-width:440px;width:100%;text-align:center;border:0.5px solid rgba(0,0,0,0.08);box-shadow:0 24px 60px rgba(0,0,0,0.13);animation:lockFadeUp 380ms cubic-bezier(.175,.885,.32,1.1) both;flex-shrink:0; }
-  .lock-btn { width:100%;padding:14px;border-radius:12px;border:none;font-family:var(--font-body);font-size:14px;font-weight:700;cursor:pointer;transition:opacity 150ms,transform 100ms;letter-spacing:0.3px; }
-  .lock-btn:hover{opacity:0.87;transform:translateY(-1px)}
-`;
-
+// look (cards, buttons, fields, the sign-in pop-up) live in the design system: src/styles/.
 export const PAGE_CSS = `
   @keyframes fadeUp { from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:translateY(0)} }
   @keyframes spin { to{transform:rotate(360deg)} }
