@@ -19,36 +19,57 @@ export function ErrorBox({ error }) {
   return error ? <div className="rs-error" role="alert">{error}</div> : null;
 }
 
-// Step 1: pick a package. Each card has its own button, like a standard pricing table.
+// Step 1: pick a package. The cards show name and price only; what's included
+// appears in one panel under the cards and switches when a different card is picked.
 export function PlanStep({ plan, onPick, onNext }) {
-  const choose = (id) => { onPick(id); onNext(); };
+  const chosen = PACKAGES.find((p) => p.id === plan) || null;
   return (
     <div className="rs-stage">
       <h2 className="rs-h2">Choose your package</h2>
-      <p className="rs-p">One-time payment. Every package includes a RADR Curated Playlist placement.</p>
-      <div className="sp-pkgs">
+      <p className="rs-p">Pick a package to see what&apos;s included. Every package includes a RADR Curated Playlist placement.</p>
+
+      <div className="sp-pkgs" role="radiogroup" aria-label="Spotlight package">
         {PACKAGES.map((p) => {
           const picked = plan === p.id;
           return (
-            <article key={p.id} className={`sp-pkg${p.tag ? " sp-pkg--featured" : ""}${picked ? " sp-pkg--picked" : ""}`}>
+            <button
+              key={p.id}
+              type="button"
+              role="radio"
+              aria-checked={picked}
+              className={`sp-pkg${p.tag ? " sp-pkg--featured" : ""}${picked ? " sp-pkg--picked" : ""}`}
+              onClick={() => onPick(p.id)}
+            >
               {p.tag && <span className="sp-pkg-tag">{p.tag}</span>}
-              <h3 className="sp-pkg-name">{p.name}</h3>
-              <p className="sp-pkg-blurb">{p.blurb}</p>
-              <div className="sp-pkg-price">
+              <span className="sp-pkg-radio" aria-hidden="true" />
+              <span className="sp-pkg-name">{p.name}</span>
+              <span className="sp-pkg-blurb">{p.blurb}</span>
+              <span className="sp-pkg-price">
                 <span className="sp-pkg-cur">$</span>{p.price}
                 <span className="sp-pkg-unit">USD · one-time</span>
-              </div>
-              <Button variant={p.tag || picked ? "primary" : "ghost"} aria-pressed={picked} onClick={() => choose(p.id)}>
-                {picked ? "Continue with this package" : `Choose ${p.name.replace("RADR ", "")}`}
-              </Button>
-              <div className="sp-pkg-incl">What&apos;s included</div>
-              <ul className="sp-pkg-list">
-                {p.offers.map((o) => <li key={o}>{o}</li>)}
-              </ul>
-            </article>
+              </span>
+            </button>
           );
         })}
       </div>
+
+      <div className="sp-incl" aria-live="polite">
+        {chosen ? (
+          <div key={chosen.id} className="sp-incl-body">
+            <div className="sp-incl-head">
+              <h3 className="sp-incl-title">What&apos;s included in {chosen.name}</h3>
+              <span className="sp-incl-price">${chosen.price}</span>
+            </div>
+            <ul className="sp-pkg-list">
+              {chosen.offers.map((o) => <li key={o}>{o}</li>)}
+            </ul>
+          </div>
+        ) : (
+          <p className="sp-incl-empty">Select a package above to see what&apos;s included.</p>
+        )}
+        <Button onClick={onNext} disabled={!chosen}>Continue to choose song</Button>
+      </div>
+
       <p className="rs-hint">Prices are in USD and charged in Naira at today&apos;s rate. Secure payment with Paystack.</p>
     </div>
   );
