@@ -1,3 +1,4 @@
+import StepDots from "pages/Auth/StepDots";
 import { STEPS } from "./steps";
 
 export default function Masthead({ lockStyle, allUnlocked, currentStep, progressPct }) {
@@ -17,14 +18,9 @@ export default function Masthead({ lockStyle, allUnlocked, currentStep, progress
             <p style={{ fontSize:"14px", color:"#888", fontWeight:300, lineHeight:1.7, margin:"0 0 16px" }}>
               RADR curates playlists for emerging and independent artists. Complete 3 steps to unlock the submission form.
             </p>
-            <div style={{ maxWidth:"280px" }}>
-              <div style={{ display:"flex", justifyContent:"space-between", alignItems:"center", marginBottom:"8px" }}>
-                <span style={{ fontSize:"11px", fontWeight:600, color:"#aaa" }}>
-                  {allUnlocked ? "All steps complete — form unlocked" : `Step ${Math.min(currentStep+1,STEPS.length)} of ${STEPS.length}`}
-                </span>
-                <span style={{ fontSize:"12px", fontWeight:800, color:allUnlocked?"#22c55e":"#D94F2B" }}>{progressPct}%</span>
-              </div>
-              <div className="ps-prog-track"><div className="ps-prog-fill" style={{ width:`${progressPct}%` }} /></div>
+            <div style={{ maxWidth:"280px", display:"flex", justifyContent:"space-between", alignItems:"center" }}>
+              <StepDots step={Math.min(currentStep, STEPS.length - 1)} total={STEPS.length} done={allUnlocked} />
+              <span style={{ fontSize:"12px", fontWeight:800, color:allUnlocked?"#22c55e":"#D94F2B" }}>{progressPct}%</span>
             </div>
           </div>
         </div>
