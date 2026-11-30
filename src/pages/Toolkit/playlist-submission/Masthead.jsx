@@ -1,5 +1,6 @@
 import PageMasthead from "components/radr/PageMasthead";
 import { STEPS } from "./steps";
+import HowItWorks from "./HowItWorks";
 
 export default function Masthead({ lockStyle, allUnlocked, currentStep, progressPct }) {
   return (
@@ -12,6 +13,7 @@ export default function Masthead({ lockStyle, allUnlocked, currentStep, progress
       total={STEPS.length}
       done={allUnlocked}
       pct={progressPct}
+      howItWorks={<HowItWorks />}
     />
   );
 }

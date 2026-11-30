@@ -1,5 +1,6 @@
 import PageMasthead from "components/radr/PageMasthead";
 import { PACKAGES } from "./spotlight-packages";
+import { SpotlightHowItWorks } from "./SpotlightInfo";
 
 export default function SpotlightMasthead({ step, total, done }) {
   const pct = done ? 100 : Math.round((step / total) * 100);
@@ -15,6 +16,7 @@ export default function SpotlightMasthead({ step, total, done }) {
       total={total}
       done={done}
       pct={pct}
+      howItWorks={<SpotlightHowItWorks />}
     />
   );
 }

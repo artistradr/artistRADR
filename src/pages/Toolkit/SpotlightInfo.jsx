@@ -1,4 +1,3 @@
-import InfoNote from "components/radr/InfoNote";
 import StepsPanel from "components/radr/StepsPanel";
 import { PACKAGES } from "./spotlight-packages";
 
@@ -14,14 +13,15 @@ export const STEP_INFO = [
 
 export const STEP_COUNT = STEP_INFO.length;
 
+// The text for the "How it works" pop-up. SpotlightMasthead hands it to PageMasthead.
 export function SpotlightHowItWorks() {
   return (
-    <InfoNote>
+    <>
       <strong>Package</strong> — choose the one that fits.{" "}
       <strong>Song</strong> — search Spotify or paste your track link.{" "}
       <strong>Details</strong> — tell us about you. Your progress saves as you go.{" "}
       <strong>Pay</strong> — check out securely with Paystack. Once payment is confirmed, our team reviews your submission.
-    </InfoNote>
+    </>
   );
 }
 

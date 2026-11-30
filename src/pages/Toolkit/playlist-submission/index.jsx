@@ -6,7 +6,6 @@ import { STEPS } from "./steps";
 import { PAGE_CSS } from "./styles";
 import LockOverlay from "./LockOverlay";
 import Masthead from "./Masthead";
-import HowItWorks from "./HowItWorks";
 import UnlockedCard from "./UnlockedCard";
 import StepCard from "./StepCard";
 import OptionalFollows from "./OptionalFollows";
@@ -52,7 +51,6 @@ export default function PlaylistSubmissionPage() {
 
         <div className="rs-wrap rs-body" style={lockStyle}>
           <div>
-            <HowItWorks />
             {flow.allUnlocked && (
               <UnlockedCard onSubmit={flow.handleSubmit} submitting={flow.submitting} submitted={flow.submitted} />
             )}

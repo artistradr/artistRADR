@@ -1,8 +1,11 @@
 import StepDots from "./StepDots";
+import HowItWorksInfo from "./HowItWorksInfo";
 
 // Page header for every RADR page: eyebrow and title on the left;
 // description, step indicator and percentage on the right.
-export default function PageMasthead({ eyebrow, title, description, step, total, done = false, pct, style }) {
+// howItWorks (optional): the "How it works" text. When given, an info icon appears beside the
+// percentage and opens it in a pop-up. howItWorksTitle changes the pop-up heading.
+export default function PageMasthead({ eyebrow, title, description, step, total, done = false, pct, howItWorks, howItWorksTitle, style }) {
   return (
     <div className="rs-masthead" style={style}>
       <div className="rs-masthead-inner">
@@ -15,7 +18,10 @@ export default function PageMasthead({ eyebrow, title, description, step, total,
             <p className="rs-lede">{description}</p>
             <div className="rs-progress">
               <StepDots step={step} total={total} done={done} />
-              <span className={`rs-pct${done ? " rs-pct--done" : ""}`}>{pct}%</span>
+              <div className="rs-progress-end">
+                <span className={`rs-pct${done ? " rs-pct--done" : ""}`}>{pct}%</span>
+                {howItWorks && <HowItWorksInfo title={howItWorksTitle}>{howItWorks}</HowItWorksInfo>}
+              </div>
             </div>
           </div>
         </div>
