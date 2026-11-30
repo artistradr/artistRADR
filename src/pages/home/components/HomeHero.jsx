@@ -22,14 +22,6 @@ function HomeHero() {
           position: relative; z-index: 2; text-align: center;
           padding: 0 1.5rem; max-width: 780px; width: 100%;
         }
-        .h-eyebrow {
-          display: inline-flex; align-items: center; gap: 8px;
-          font-size: 10px; font-weight: 600; letter-spacing: 2.5px;
-          text-transform: uppercase; color: #4DD9D0;
-          background: rgba(77,217,208,0.1); border: 0.5px solid rgba(77,217,208,0.3);
-          border-radius: 100px; padding: 5px 16px; margin-bottom: 22px;
-        }
-        .h-eyebrow-dot { width: 5px; height: 5px; border-radius: 50%; background: #4DD9D0; }
         .h-title {
           font-family: var(--font-display);
           font-size: clamp(2.8rem, 6vw, 5rem);
@@ -79,15 +71,11 @@ function HomeHero() {
         <div className="h-hero-overlay" />
         <div style={{ position: "absolute", top: 0, right: 0, width: "500px", height: "400px", background: "radial-gradient(ellipse at top right, rgba(77,217,208,0.12) 0%, transparent 70%)", pointerEvents: "none" }} />
         <div className="h-hero-content">
-          <div className="h-eyebrow">
-            <span className="h-eyebrow-dot" />
-            Emerging talent platform
-          </div>
           <h1 className="h-title">
             <em>Artist</em> <span className="radr-text">RADR</span>
           </h1>
           <p className="h-sub">
-            Spotlighting emerging talent. Discover new artists, sounds, and stories curated just for you.
+            Spotlighting fresh artists. Discover and explore new sounds and stories, curated just for you.
           </p>
           <div className="h-hero-btns">
             <Link to="/blog" className="h-btn-primary">
