@@ -1,4 +1,4 @@
-/* ═══════════════════════════════════════════════════════════
+/* ═══════════════════════════════════════════════════════════════════════
    Artist RADR design system (rs-*)
    The one place for page layout, type, cards, forms, buttons and the step indicator.
    Loaded once in main.jsx. React pieces live in src/components/radr/.
@@ -12,7 +12,12 @@
      <Button size="sm"> / <Button size="lg">         smaller / larger
      <Button href="/campaigns" auto>Open</Button>    same look, renders as a link
    Or without React: <button class="rs-btn rs-btn--auto rs-btn--ghost">…</button>
-   ═══════════════════════════════════════════════════════════ */
+
+   HOW IT WORKS (use on any page with a PageMasthead):
+     <PageMasthead … howItWorks={<>text with <strong>bold</strong> lead words</>} />
+   An info icon appears beside the percentage and opens the text in a pop-up
+   (hover, tap or Enter). Component: src/components/radr/HowItWorksInfo.jsx.
+   ═══════════════════════════════════════════════════════════════════════ */
 
 :root {
   /* Type. Matches the live site (DM Sans, loaded in main.jsx). To change the brand font, change it here. */
@@ -49,7 +54,7 @@
 
 @keyframes rs-fade-up { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
 
-/* ── Page ───────────────────────────────────────────────── */
+/* ── Page ─────────────────────────────────────────────────────── */
 .rs-page { position: relative; display: flex; flex-direction: column; min-height: 100vh; background: var(--rs-bg); font-family: var(--rs-font-body); animation: rs-fade-up 400ms ease both; }
 /* The page is a flex column, and auto side margins stop a flex item from stretching.
    width: 100% makes every block (header and body) fill to the same --rs-max limit. */
@@ -66,17 +71,18 @@
 .rs-lede-wrap { max-width: 320px; }
 .rs-lede { margin: 0 0 16px; font-size: 14px; font-weight: 300; line-height: 1.7; color: var(--rs-soft); }
 .rs-progress { display: flex; align-items: center; justify-content: space-between; max-width: 280px; }
+.rs-progress-end { display: flex; align-items: center; gap: 10px; }
 .rs-pct { font-size: 12px; font-weight: 800; color: var(--rs-red); }
 .rs-pct--done { color: var(--rs-green); }
 
-/* ── Step indicator (the sign-up dots) ──────────────────── */
+/* ── Step indicator (the sign-up dots) ──────────────────────── */
 .rs-dots { display: flex; gap: 6px; }
 .rs-dot { width: 6px; height: 6px; border-radius: 100px; background: rgba(0, 0, 0, 0.14); transition: width 0.2s, background 0.2s; }
 .rs-dot--done { background: rgba(217, 79, 43, 0.45); }
 .rs-dot--on { width: 20px; background: var(--rs-red); }
 @media (prefers-reduced-motion: reduce) { .rs-dot { transition: none; } .rs-page, .rs-stage { animation: none; } }
 
-/* ── Cards ──────────────────────────────────────────────── */
+/* ── Cards ─────────────────────────────────────────────────────── */
 .rs-card { padding: 32px; border: 0.5px solid var(--rs-line); border-radius: var(--rs-radius-card); background: var(--rs-card); }
 .rs-card--tight { padding: 24px; }
 .rs-card--stacked { margin-top: 16px; }
@@ -88,12 +94,26 @@
 .rs-center .rs-p { max-width: 380px; margin-left: auto; margin-right: auto; }
 .rs-stage { animation: rs-fade-up 250ms ease both; }
 
-/* ── "How it works" note above the main card ────────────── */
+/* ── "How it works" note above the main card (older style; pages now use the info icon below) ── */
 .rs-note { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 24px; padding: 18px 22px; border: 0.5px solid rgba(0, 0, 0, 0.07); border-radius: 14px; background: var(--rs-card); }
 .rs-note-icon { display: flex; align-items: center; justify-content: center; flex-shrink: 0; width: 34px; height: 34px; border-radius: 10px; background: var(--rs-ink); }
 .rs-note-title { margin-bottom: 4px; font-family: var(--rs-font-display); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; color: var(--rs-ink); }
 .rs-note-text { margin: 0; font-size: 13px; font-weight: 300; line-height: 1.65; color: var(--rs-muted); }
 .rs-note-text strong { font-weight: 600; color: var(--rs-text); }
+
+/* ── "How it works" info icon beside the percentage, with its pop-up ── */
+.rs-hiw { position: relative; display: inline-flex; }
+.rs-hiw-btn { display: flex; align-items: center; justify-content: center; width: 22px; height: 22px; padding: 0; border: 1px solid var(--rs-line-strong); border-radius: 50%; background: var(--rs-card); color: var(--rs-soft); cursor: pointer; transition: border-color 150ms, color 150ms, background 150ms; }
+.rs-hiw-btn:hover, .rs-hiw-btn[aria-expanded="true"] { border-color: var(--rs-red); background: var(--rs-red-soft); color: var(--rs-red); }
+.rs-hiw-btn:focus-visible { outline: 2px solid var(--rs-red); outline-offset: 2px; }
+/* The wrapper has 10px of top padding so the pointer can travel from the icon into the card. */
+.rs-hiw-pop { position: absolute; z-index: 30; top: 100%; right: 0; width: min(340px, calc(100vw - 2 * var(--rs-gutter))); padding-top: 10px; text-align: left; animation: rs-hiw-in 150ms ease both; }
+.rs-hiw-card { padding: 16px 18px; border: 0.5px solid var(--rs-line); border-radius: 14px; background: var(--rs-card); box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12); }
+.rs-hiw-title { margin-bottom: 6px; font-family: var(--rs-font-display); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; color: var(--rs-ink); }
+.rs-hiw-text { margin: 0; font-size: 13px; font-weight: 300; line-height: 1.65; color: var(--rs-muted); }
+.rs-hiw-text strong { font-weight: 600; color: var(--rs-text); }
+@keyframes rs-hiw-in { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .rs-hiw-pop { animation: none; } .rs-hiw-btn { transition: none; } }
 
 /* ── Side column: "What happens next" step list ─────────── */
 .rs-aside--sticky { position: sticky; top: 100px; }
@@ -116,7 +136,7 @@
 .rs-user-dot { flex-shrink: 0; width: 8px; height: 8px; border-radius: 50%; background: var(--rs-green); }
 .rs-user-name { overflow: hidden; min-width: 0; font-size: 12px; font-weight: 500; color: var(--rs-green-dark); text-overflow: ellipsis; white-space: nowrap; }
 
-/* ── Forms ──────────────────────────────────────────────── */
+/* ── Forms ─────────────────────────────────────────────────────── */
 .rs-field { display: block; margin-bottom: 14px; }
 .rs-label { display: block; margin-bottom: 6px; font-size: 11px; font-weight: 600; letter-spacing: 0.8px; text-transform: uppercase; color: var(--rs-text); }
 .rs-hint { display: block; margin-top: 5px; font-size: 11px; color: var(--rs-faint); }
@@ -124,7 +144,7 @@
 .rs-input:focus { border-color: var(--rs-red); background: var(--rs-card); }
 .rs-error { margin: 4px 0 14px; padding: 12px 16px; border: 0.5px solid #fecaca; border-radius: 10px; background: #fef2f2; font-size: 12px; line-height: 1.6; color: #dc2626; }
 
-/* ── Buttons ────────────────────────────────────────────────
+/* ── Buttons ───────────────────────────────────────────────────────
    Base = full-width RADR red. Works on <button> and <a>.
    Every state sets its own background AND text colour, so hover can never leave
    white text on a white or see-through background.

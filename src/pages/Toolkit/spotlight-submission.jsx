@@ -4,7 +4,7 @@ import { useSupabaseAuth } from "context/SupabaseAuthContext";
 import { useAuthGate } from "context/AuthGateContext";
 import PageShell from "components/radr/PageShell";
 import SpotlightMasthead from "./SpotlightMasthead";
-import { SpotlightHowItWorks, SpotlightSidePanel, STEP_COUNT } from "./SpotlightInfo";
+import { SpotlightSidePanel, STEP_COUNT } from "./SpotlightInfo";
 import { PlanStep, DetailsStep, PayStep } from "./spotlight-steps";
 import SongStep from "./spotlight-song";
 import { spotifyUrl } from "../campaigns/spotifyTrack";
@@ -231,7 +231,6 @@ export default function SpotlightSubmissionPage() {
 
       <div className="rs-wrap rs-body">
         <div>
-          <SpotlightHowItWorks />
           <div className={bare ? undefined : "rs-card"}>{card}</div>
         </div>
 
