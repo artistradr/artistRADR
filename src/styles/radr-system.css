@@ -74,6 +74,12 @@
 .rs-progress-end { display: flex; align-items: center; gap: 10px; }
 .rs-pct { font-size: 12px; font-weight: 800; color: var(--rs-red); }
 .rs-pct--done { color: var(--rs-green); }
+/* Phones: the description and the dots-and-percentage row stretch to the full page width,
+   so the percentage and the info icon sit at the far right, level with the divider line. */
+@media (max-width: 640px) {
+  .rs-lede-wrap { width: 100%; max-width: none; }
+  .rs-progress { max-width: none; }
+}
 
 /* ── Step indicator (the sign-up dots) ──────────────────────── */
 .rs-dots { display: flex; gap: 6px; }
