@@ -4,8 +4,10 @@
    Uses the tokens in radr-system.css. The full-screen layer (.rs-gate, .rs-gate-bg) comes from
    radr-auth.css. Loaded by src/components/radr/AccessGate.jsx. */
 
-/* Page gate: the whole screen, a solid wash over the blurred page behind. */
-.rs-gate--access { display: block; padding: 0; }
+/* Page gate: one screen tall, pinned to the top of the page frame (.rs-page). It is absolute, not
+   fixed, on purpose: .rs-page runs an entry animation that leaves a transform on it, and a
+   transformed ancestor makes "fixed" measure from the whole (very tall) page, not the screen. */
+.rs-gate--access { position: absolute; top: 0; right: 0; bottom: auto; left: 0; height: 100vh; height: 100dvh; display: block; padding: 0; }
 .rs-gate--access .rs-gate-bg { background: rgba(250, 249, 246, 0.94); backdrop-filter: blur(14px); }
 
 .rs-access { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr); min-height: 100%; font-family: var(--rs-font-body); animation: rs-fade-up 320ms ease both; }
@@ -35,19 +37,17 @@
   .rs-access-aside { display: flex; flex-direction: column; justify-content: center; box-sizing: border-box; padding: 120px 72px 64px 48px; }
 }
 
-/* ---- Pop-up (requireAuth): the same two columns inside a dismissible card ---- */
-.rs-gate--modal.rs-gate--access { display: flex; align-items: flex-start; justify-content: center; box-sizing: border-box; padding: 80px var(--rs-gutter) var(--rs-gutter); }
+/* ---- Pop-up (requireAuth): the same two columns inside a dismissible card ----
+   This one lives outside the page frame, so it is fixed to the screen. */
+.rs-gate--modal.rs-gate--access { position: fixed; inset: 0; height: auto; display: flex; align-items: flex-start; justify-content: center; box-sizing: border-box; padding: 80px var(--rs-gutter) var(--rs-gutter); }
 .rs-gate--modal.rs-gate--access .rs-gate-bg { background: rgba(0, 0, 0, 0.5); backdrop-filter: blur(6px); }
 .rs-access--card { flex-shrink: 0; width: 100%; max-width: 880px; min-height: 0; overflow: hidden; border: 0.5px solid var(--rs-line); border-radius: 24px; background: var(--rs-card); box-shadow: 0 24px 60px rgba(0, 0, 0, 0.13); }
 .rs-access--card .rs-access-main { padding: 44px 24px; }
 .rs-access--card .rs-access-title { font-size: 1.7rem; }
 .rs-access--card .rs-access-heading { font-size: clamp(1.7rem, 3vw, 2.3rem); }
 @media (min-width: 760px) {
-  .rs-access--card { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); max-width: 880px; }
+  .rs-access--card { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .rs-access--card .rs-access-main { padding: 48px 40px; }
   .rs-access--card .rs-access-aside { display: flex; flex-direction: column; justify-content: center; box-sizing: border-box; padding: 48px 44px; border-left: 0.5px solid var(--rs-line); background: var(--rs-bg); }
-}
-@media (max-width: 899px) and (min-width: 760px) {
-  .rs-access:not(.rs-access--card) .rs-access-aside { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .rs-access { animation: none; } }
