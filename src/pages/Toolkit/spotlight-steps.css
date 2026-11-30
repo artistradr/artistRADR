@@ -2,15 +2,17 @@
    Everything else (layout, cards, fields, buttons, stepper) comes from src/styles/radr-system.css. */
 .sp-area { resize: vertical; line-height: 1.5; }
 
-.sp-pkgs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 22px; }
-.sp-pkg { position: relative; display: block; padding: 16px 14px; border: 1px solid rgba(0,0,0,0.1); border-radius: 14px; background: var(--rs-bg); font-family: var(--rs-font-body); text-align: left; cursor: pointer; }
-.sp-pkg:hover { border-color: rgba(0,0,0,0.3); }
-.sp-pkg.active { border-color: var(--rs-red); background: rgba(217,79,43,0.05); }
-.sp-pkg:focus-visible { outline: 2px solid var(--rs-ink); outline-offset: 2px; }
-.sp-pkg-tag { position: absolute; top: -9px; right: 10px; padding: 3px 8px; border-radius: 20px; background: var(--rs-red); font-size: 9px; font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; color: #fff; }
+/* Package cards sit directly on the page, so each one is white with its own border. */
+.sp-pkgs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-bottom: 24px; }
+.sp-pkg { position: relative; display: block; padding: 20px 18px; border: 1px solid rgba(0,0,0,0.1); border-radius: 16px; background: var(--rs-card); font-family: var(--rs-font-body); text-align: left; color: var(--rs-ink); cursor: pointer; transition: border-color 150ms, box-shadow 150ms, transform 150ms; }
+.sp-pkg:hover { border-color: var(--rs-red); background: var(--rs-card); box-shadow: 0 8px 24px rgba(217,79,43,0.12); transform: translateY(-2px); }
+.sp-pkg.active { border-color: var(--rs-red); background: var(--rs-card); box-shadow: 0 0 0 1px var(--rs-red), 0 8px 24px rgba(217,79,43,0.15); }
+.sp-pkg:focus-visible { outline: 2px solid var(--rs-red); outline-offset: 2px; }
+.sp-pkg-tag { position: absolute; top: -9px; right: 12px; padding: 3px 8px; border-radius: 20px; background: var(--rs-red); font-size: 9px; font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; color: #fff; }
 .sp-pkg-name { display: block; font-size: 11px; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; color: var(--rs-ink); }
-.sp-pkg-price { display: block; margin: 4px 0 8px; font-family: var(--rs-font-display); font-size: 1.7rem; font-weight: 800; color: var(--rs-ink); }
-.sp-pkg-list { margin: 0; padding-left: 16px; font-size: 12px; line-height: 1.55; color: #666; }
+.sp-pkg.active .sp-pkg-name { color: var(--rs-red); }
+.sp-pkg-price { display: block; margin: 4px 0 10px; font-family: var(--rs-font-display); font-size: 1.9rem; font-weight: 800; color: var(--rs-ink); }
+.sp-pkg-list { margin: 0; padding-left: 16px; font-size: 12px; line-height: 1.6; color: #666; }
 
 .sp-sum { margin-bottom: 18px; border: 0.5px solid rgba(0,0,0,0.12); border-radius: var(--rs-radius-md); background: var(--rs-bg); }
 .sp-sum-row { display: flex; justify-content: space-between; gap: 16px; padding: 12px 16px; font-size: 13px; }
@@ -19,4 +21,5 @@
 .sp-sum-row span:last-child { overflow: hidden; text-align: right; text-overflow: ellipsis; font-weight: 600; color: var(--rs-ink); }
 .sp-sum-total span:last-child { font-family: var(--rs-font-display); font-size: 1.2rem; }
 
-@media (max-width: 900px) { .sp-pkgs { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .sp-pkg, .sp-pkg:hover { transition: none; transform: none; } }
+@media (max-width: 900px) { .sp-pkgs { grid-template-columns: minmax(0, 1fr); } }
