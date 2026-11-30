@@ -94,7 +94,7 @@ export default function PremiumTools() {
   return (
     <>
       <style>{`
-        /* ── Card base — mirrors .fb-card exactly ── */
+        /* ── Card base ── */
         .pt-card {
           background: white;
           border-radius: 18px;
@@ -163,7 +163,7 @@ export default function PremiumTools() {
           transform: scale(1.04);
         }
 
-        /* 3-col grid — identical to .fb-grid */
+        /* 3-col grid */
         .pt-grid {
           display: grid;
           grid-template-columns: repeat(3, 1fr);
@@ -314,8 +314,8 @@ export default function PremiumTools() {
               <a href="https://io.artistradr.com/playlist-submission-form" target="_blank" rel="noreferrer" className="pt-access-btn">
                 Get Access →
               </a>
-              <Link to="/pages/toolkit/freebies" style={{ display: "inline-flex", alignItems: "center", gap: "8px", background: "rgba(255,255,255,0.08)", color: "rgba(255,255,255,0.8)", border: "0.5px solid rgba(255,255,255,0.15)", padding: "13px 24px", borderRadius: "10px", fontFamily: F.b, fontSize: "13px", fontWeight: 600, textDecoration: "none" }}>
-                Free Resources
+              <Link to="/pages/toolkit/knowledge-center" style={{ display: "inline-flex", alignItems: "center", gap: "8px", background: "rgba(255,255,255,0.08)", color: "rgba(255,255,255,0.8)", border: "0.5px solid rgba(255,255,255,0.15)", padding: "13px 24px", borderRadius: "10px", fontFamily: F.b, fontSize: "13px", fontWeight: 600, textDecoration: "none" }}>
+                Knowledge Center
               </Link>
             </div>
           </div>
