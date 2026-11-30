@@ -1,0 +1,135 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+.radr-navbar {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* ── Nav links ── */
+.radr-nav-link {
+  position: relative; display: inline-flex; align-items: center; gap: 5px;
+  padding: 7px 12px; border-radius: 10px; text-decoration: none; cursor: pointer;
+  color: rgba(245,245,245,0.82); font-size: 13px; font-weight: 500; letter-spacing: -0.1px;
+  transition: background 220ms ease, color 220ms ease;
+  white-space: nowrap; user-select: none; background: transparent; border: none; font-family: inherit;
+}
+.radr-nav-link:hover { background: rgba(255,255,255,0.06); color: #F5F5F5; }
+.radr-nav-link:focus-visible { outline: 2px solid #FF542E; outline-offset: 2px; }
+.radr-nav-link::after {
+  content: ''; position: absolute; bottom: 1px; left: 12px; right: 12px;
+  height: 2px; border-radius: 2px;
+  background: #FF542E;
+  box-shadow: 0 0 10px 1px rgba(255,84,46,0.55);
+  transform: scaleX(0); transition: transform 220ms cubic-bezier(0.4,0,0.2,1); transform-origin: center;
+}
+.radr-nav-link.active { color: #F5F5F5; }
+.radr-nav-link.active::after { transform: scaleX(1); }
+.radr-nav-caret { opacity: 0.5; transition: transform 220ms ease; }
+.radr-nav-link:hover .radr-nav-caret { opacity: 0.85; }
+
+/* ── CTA ── */
+.radr-cta {
+  display: inline-flex; align-items: center; gap: 6px; margin-left: 4px;
+  background: linear-gradient(135deg, #FF542E 0%, #D94F2B 100%);
+  color: #fff !important; padding: 8px 15px; border-radius: 10px;
+  font-size: 12.5px; font-weight: 600; text-decoration: none; letter-spacing: -0.1px;
+  box-shadow: 0 4px 18px rgba(255,84,46,0.30);
+  transition: box-shadow 220ms ease, transform 180ms ease; white-space: nowrap; border: none; cursor: pointer;
+}
+.radr-cta:hover { transform: translateY(-1px); box-shadow: 0 6px 22px rgba(255,84,46,0.42); }
+.radr-cta:focus-visible { outline: 2px solid #FF542E; outline-offset: 2px; }
+.radr-cta svg { transition: transform 180ms ease; }
+.radr-cta:hover svg { transform: translateX(2px); }
+
+.radr-signin-link {
+  display: inline-flex; align-items: center; padding: 7px 12px; border-radius: 10px;
+  font-size: 13px; font-weight: 500; color: rgba(245,245,245,0.82); text-decoration: none;
+  margin-left: 2px; transition: background 220ms ease, color 220ms ease; font-family: inherit;
+}
+.radr-signin-link:hover { background: rgba(255,255,255,0.06); color: #F5F5F5; }
+
+/* ── Dropdown / mega-menu ── */
+.radr-dropdown {
+  position: fixed; z-index: 300;
+  background: rgba(15,15,15,0.94);
+  backdrop-filter: blur(24px) saturate(150%);
+  -webkit-backdrop-filter: blur(24px) saturate(150%);
+  border: 1px solid rgba(255,255,255,0.10); border-radius: 14px; padding: 6px;
+  min-width: 250px; box-shadow: 0 20px 50px rgba(0,0,0,0.45);
+  animation: radrFadeIn 200ms cubic-bezier(0.4,0,0.2,1) forwards;
+}
+@keyframes radrFadeIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
+
+.radr-dropdown-item {
+  display: flex; flex-direction: column; gap: 2px; padding: 9px 12px;
+  border-radius: 10px; text-decoration: none;
+  font-size: 13px; font-weight: 500; transition: background 180ms ease;
+  cursor: pointer; width: 100%; box-sizing: border-box; background: transparent; border: none;
+  font-family: inherit; text-align: left; color: rgba(245,245,245,0.88);
+}
+.radr-dropdown-item:hover { background: rgba(255,84,46,0.10); color: #F5F5F5; }
+.radr-dropdown-item:focus-visible { outline: 2px solid #FF542E; outline-offset: -2px; }
+.radr-dropdown-item-desc { font-size: 11.5px; font-weight: 400; color: rgba(255,255,255,0.48); }
+.radr-dropdown-item:hover .radr-dropdown-item-desc { color: rgba(255,255,255,0.62); }
+
+/* ── "New" tag next to a link ── */
+.radr-badge {
+  display: inline-flex; align-items: center; margin-left: 8px; padding: 2px 7px;
+  border-radius: 999px; font-size: 9.5px; font-weight: 700; letter-spacing: 0.6px;
+  text-transform: uppercase; color: #fff; vertical-align: middle;
+  background: linear-gradient(135deg, #FF542E 0%, #D94F2B 100%);
+}
+
+
+/* ── Mobile ── */
+.radr-mobile-item {
+  display: flex; align-items: center; padding: 11px 14px; border-radius: 10px;
+  text-decoration: none; color: #F5F5F5; font-size: 14px; font-weight: 500;
+  transition: background 180ms ease; cursor: pointer;
+}
+.radr-mobile-item:hover { background: rgba(255,255,255,0.06); }
+.radr-mobile-child {
+  display: flex; align-items: center; padding: 9px 14px 9px 26px; border-radius: 10px;
+  text-decoration: none; color: rgba(255,255,255,0.6); font-size: 13px; transition: background 180ms ease;
+}
+.radr-mobile-child:hover { background: rgba(255,255,255,0.06); color: #F5F5F5; }
+
+.radr-hamburger {
+  display: flex; align-items: center; justify-content: center;
+  width: 34px; height: 34px; border-radius: 10px; cursor: pointer; color: #F5F5F5;
+  transition: background 180ms ease; border: 1px solid rgba(255,255,255,0.14); background: rgba(255,255,255,0.04);
+}
+.radr-hamburger:hover { background: rgba(255,255,255,0.09); }
+.radr-hamburger:focus-visible { outline: 2px solid #FF542E; outline-offset: 2px; }
+
+/* One smooth height animation used for the whole mobile menu and for
+   each dropdown inside it, so everything flows down inside the navbar
+   instead of opening as a separate panel. */
+.radr-collapse {
+  display: grid; grid-template-rows: 0fr; opacity: 0; visibility: hidden;
+  transition: grid-template-rows 300ms cubic-bezier(0.4,0,0.2,1), opacity 220ms ease, visibility 0s linear 300ms;
+}
+.radr-collapse.open {
+  grid-template-rows: 1fr; opacity: 1; visibility: visible;
+  transition: grid-template-rows 300ms cubic-bezier(0.4,0,0.2,1), opacity 260ms ease 60ms, visibility 0s;
+}
+.radr-collapse > .radr-collapse-inner { overflow: hidden; min-height: 0; }
+
+.radr-mobile-scroll {
+  max-height: calc(100vh - 100px); max-height: calc(100dvh - 100px);
+  overflow-y: auto; overscroll-behavior: contain; padding: 2px 0 10px;
+}
+
+.radr-mobile-divider { height: 1px; background: rgba(255,255,255,0.08); margin: 8px 6px; }
+
+/* ── Avatar ── */
+.radr-avatar-btn {
+  width: 32px; height: 32px; border-radius: 50%;
+  background: #16181A;
+  color: #F5F5F5 !important; display: inline-flex; align-items: center; justify-content: center;
+  font-size: 12.5px; font-weight: 700; cursor: pointer; flex-shrink: 0;
+  border: 1.5px solid rgba(255,84,46,0.55);
+  box-shadow: 0 0 14px rgba(255,84,46,0.25);
+  text-decoration: none; transition: transform 180ms ease, box-shadow 180ms ease;
+}
+.radr-avatar-btn:hover { transform: scale(1.03); box-shadow: 0 0 18px rgba(255,84,46,0.4); }
+.radr-avatar-btn:focus-visible { outline: 2px solid #FF542E; outline-offset: 2px; }
