@@ -4,7 +4,6 @@
 const KEYWORDS = {
   "/blog": "blog news articles stories magazine editorial artists new music releases interviews spotlights",
   "/promotion": "promote marketing campaign advertise boost streams audience growth pricing",
-  "/pages/toolkit/freebies": "free tools resources downloads",
   "/pages/toolkit/premium-tools": "premium paid subscriber subscription tools",
   "/pages/toolkit/knowledge-center": "learn guides help how to tutorials tips education",
   "/campaigns": "campaign dashboard promotion budget results my campaigns start",

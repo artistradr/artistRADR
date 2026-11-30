@@ -5,7 +5,6 @@ import BlogPage from "layouts/pages/blog/BlogPage";
 import ContactUs from "pages/ContactUs";
 
 // Toolkit Pages
-import Freebies from "pages/Toolkit/freebies";
 import PremiumTools from "pages/Toolkit/premium-Tools";
 import KnowledgeCenter from "pages/Toolkit/knowledge-center";
 import PlaylistSubmissionPage from "pages/Toolkit/playlist-submission";
@@ -51,12 +50,6 @@ const routes = [
         description: "Get your music discovered across platforms",
         route: "/promotion",
         component: <Promotion />,
-      },
-      {
-        name: "Freebies",
-        description: "Free tools for creators",
-        route: "/pages/toolkit/freebies",
-        component: <Freebies />,
       },
       {
         name: "Premium Tools",

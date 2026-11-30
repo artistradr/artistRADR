@@ -8,7 +8,6 @@ import SEOHead from "components/SEOHead";
 import HomeHero from "./components/HomeHero";
 import HomeStats from "./components/HomeStats";
 import HomeEditorial from "./components/HomeEditorial";
-import HomeFreebies from "./components/HomeFreebies";
 import HomeHowItWorks from "./components/HomeHowItWorks";
 import HomePromotion from "./components/HomePromotion";
 import HomeCTA from "./components/HomeCTA";
@@ -45,7 +44,6 @@ function Home() {
         <HomeHero />
         <HomeStats />
         <HomeEditorial featured={featured} secondary={secondary} rest={rest} loading={loading} />
-        <HomeFreebies />
         <HomeHowItWorks />
         <HomePromotion />
         <HomeCTA />
