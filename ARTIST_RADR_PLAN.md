@@ -3,6 +3,15 @@
 **Last updated:** 2026-11-28 (public Spotify follow step: 403 "not registered" traced to Development Mode, not to code; follow-targets work and an honor-mode alternative sit on branches; campaign work is now in `main`; playlist submission verification rollout still pending)
 
 > **Update (later 2026-11-28):** decision 9 is settled as option (c): the Spotify follow is a normal self-confirmed follow, the follow API and `fix/spotify-follow-targets` are dropped. See "Spotify follow: auto follow dropped" in `ARTIST_RADR_STATUS.md`. Decision 23 and the Phase 11 items about merging the follow branch no longer apply.
+**2026-11-30:** `email-branding`, `spotlight-packages` and `fix/nav-search` are merged into `main`. Do not upload a public build until the Spotlight go-live steps are done (see the end of `ARTIST_RADR_STATUS.md`).
+
+## Branch rule (read before any new work)
+
+1. **Before starting a new branch, list the branches that are not in `main` and ask the editor about merging them.** Check with `git fetch --prune && git branch -r --no-merged origin/main`.
+2. **Always ask before creating a branch, merging, or deleting a branch.** Say which branch, what is in it, and what merging it affects.
+3. Merge the old work first, then start the new branch from the updated `main`.
+4. After any merge, update `ARTIST_RADR_STATUS.md` and `ARTIST_RADR_PLAN.md`.
+
 **Companion file:** `ARTIST_RADR_STATUS.md` (current state, commands, env, handoff)
 **Product brief:** the original "Artist RADR — Product Vision & Development Brief" still applies, with the changes recorded in section 1.
 

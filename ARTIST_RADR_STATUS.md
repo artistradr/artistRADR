@@ -1,6 +1,15 @@
 # Artist RADR — Project Status & Handoff
 
-**As of:** 2026-11-28
+**As of:** 2026-11-30
+
+## Branch rule (read before any new work)
+
+1. **Before starting a new branch, list the branches that are not in `main` and ask the editor about merging them.** Check with `git fetch --prune && git branch -r --no-merged origin/main`.
+2. **Always ask before creating a branch, merging, or deleting a branch.** Say which branch, what is in it, and what merging it affects.
+3. Merge the old work first, then start the new branch from the updated `main`.
+4. After any merge, update `ARTIST_RADR_STATUS.md` and `ARTIST_RADR_PLAN.md`.
+
+> **STOP before uploading the public site (2026-11-30).** `main` now has the paid Spotlight page. Its database migration and `paystack-spotlight` function are **not live**. Do not upload a new public build until they are. Read "Branches merged: Spotlight, search and emails" at the end of this file.
 
 > **Update (later 2026-11-28):** the automatic Spotify follow is dropped. The last section of this file, "Spotify follow: auto follow dropped", supersedes the earlier Spotify follow sections, the branches table and the Next list items 4 and 5.
 Compact summary of everything built and decided so far. Paste this into a new chat or Claude Code to restore context. The roadmap and full TODO are in `ARTIST_RADR_PLAN.md`.
@@ -495,3 +504,25 @@ cd ~/artist-radr && git fetch origin && git switch main && git pull --ff-only or
 **Verification part 2 (database enforcement):** the server can no longer prove a Spotify follow. When it is applied, `enforce_submission_verification` must require only the YouTube verification and must not require `spotify_verified`. Check the trigger before switching it on.
 
 **Next, in order:** push `main`; rebuild the public site from `main` and check the Spotify step shows three Follow buttons with tick boxes; back up the live folder and upload (keep `.htaccess`); finish verification rollout with the YouTube-only rule; Paystack test (check `PAYSTACK_SECRET_KEY`, regenerate the pasted test key).
+
+## Branches merged: Spotlight, search and emails (2026-11-30)
+
+The editor approved merging all three into `main`. This replaces the branch information and "Next" lists earlier in this file where they differ.
+
+| Branch (now in `main`) | What it adds | Live state |
+|---|---|---|
+| `email-branding` | Branded submission emails, `notify-spotlight` function, migration `20261129031442` | On the remote, `notify-spotlight` is active and the migration is listed (checked 2026-11-30). The other two email functions were not compared with the repo |
+| `spotlight-packages` | Paid Spotlight page: RADR Blip $50, RADR Spark $200, RADR Headline $500; Spotify song step; saved drafts; shared `rs-*` design system and `Button` component | **Not live.** Migration `20261130000000_spotlight_payments.sql` not applied, `paystack-spotlight` not deployed |
+| `fix/nav-search` | Navbar search for blog posts (not full article text), pages and account options, on all screen sizes | Frontend only, goes out with the next public build |
+
+**Checks (2026-11-30):** both pages tested in a browser with sample data and simulated sign-in, routing and backend calls. Spotlight and email migrations run in order on a temporary database with stand-ins for the vault and web requests: no team email before payment, one after, status email on approval. **Not run:** the full app, `npm run build`, ESLint, a real payment. Whether the public site was uploaded was not checked.
+
+**Spotlight go-live (do close together):**
+1. Apply `20261130000000_spotlight_payments.sql`. The old free Spotlight form stops accepting submissions once this is applied.
+2. Deploy `paystack-spotlight`. It does its own sign-in check; compare its JWT setting with `paystack` (off) before deploying.
+3. `npm run build` on `main`, back up the live folder, upload with cPanel (keep `.htaccess`).
+4. One real test purchase. If the live Paystack key is set, this charges real money. Check the payment shows paid, the submission appears for review and the team email arrives.
+
+Search cannot go out in a build from `main` without the Spotlight page, so do the steps above first.
+
+**Still open:** the team email does not show the package or amount; the menu still says "Submit Spotlight Consideration"; the three merged branches are still on GitHub (ask before deleting). The repo showed as **public** on 2026-11-30 although this file says private: confirm that is intended (see the git history warnings in plan section 4).
