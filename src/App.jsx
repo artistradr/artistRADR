@@ -7,6 +7,7 @@ import theme from "assets/theme";
 import routes from "./routes";
 import { AuthGateProvider } from "context/AuthGateContext";
 import { SupabaseAuthProvider, useSupabaseAuth } from "context/SupabaseAuthContext";
+import GatedRoute from "components/radr/GatedRoute";
 
 import RouteSEO from "components/RouteSEO"; // adjust path to wherever you place RouteSEO.jsx
 
@@ -46,6 +47,17 @@ import StudioSpotifyCallback from "./studio/StudioSpotifyCallback";
 // "studio" -> studio.artistradr.com   (admin / Studio only)
 // Set by VITE_APP_MODE in .env.studio (see package.json scripts).
 const IS_STUDIO = import.meta.env.VITE_APP_MODE === "studio";
+
+// Shown to signed-out visitors on the campaign pages (the RADR create-account / sign-in panel).
+const CAMPAIGN_GATE = {
+  title: "Campaigns",
+  description: "Create a free RADR account or sign in to start a campaign and track it from your dashboard.",
+  benefits: [
+    "Start a promotion campaign for your music",
+    "Track every campaign from one dashboard",
+    "Pay in US dollars or Naira with Paystack",
+  ],
+};
 
 const fullScreenMessage = {
   minHeight: "100vh",
@@ -174,10 +186,11 @@ function AppRoutes() {
 
         {/* ── Campaign Dashboard — bare route, not in routes.js ──
              Reached via "Start Campaign" CTAs across the Promotion page,
-             not a navbar destination itself. Auth-gated: manages billing
-             and campaign spend, same guard as /profile. */}
-        <Route path="/campaigns" element={<PrivateRoute><CampaignDashboard /></PrivateRoute>} />
-        <Route path="/campaigns/billing" element={<PrivateRoute><Billing /></PrivateRoute>} />
+             not a navbar destination itself. Signed-in only: it manages billing
+             and campaign spend. Signed-out visitors see the RADR create-account /
+             sign-in panel on the page (GatedRoute) instead of being redirected. */}
+        <Route path="/campaigns" element={<GatedRoute gate={CAMPAIGN_GATE}><CampaignDashboard /></GatedRoute>} />
+        <Route path="/campaigns/billing" element={<GatedRoute gate={CAMPAIGN_GATE}><Billing /></GatedRoute>} />
 
         {/* ── Support tickets (signed-in). Reached from Support > Create a Ticket.
              /contact-us stays open to everyone (it is in routes.js). ── */}
