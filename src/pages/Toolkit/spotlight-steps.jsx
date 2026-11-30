@@ -3,6 +3,7 @@ import Button from "components/radr/Button";
 import { PACKAGES, getPackage } from "./spotlight-packages";
 import { artistNames } from "../campaigns/spotifyTrack";
 import { getRate } from "../campaigns/payments";
+import useSwipeCards from "./useSwipeCards";
 import "./spotlight-steps.css";
 
 function Field({ label, hint, children }) {
@@ -23,6 +24,7 @@ export function ErrorBox({ error }) {
 // appears in one panel under the cards and switches when a different card is picked.
 export function PlanStep({ plan, onPick, onNext }) {
   const chosen = PACKAGES.find((p) => p.id === plan) || null;
+  const swipe = useSwipeCards(PACKAGES.map((p) => p.id), plan, onPick);
 
   // Radio group keyboard rules: arrows move and select, and Tab reaches only one card.
   const onKeyDown = (e) => {
@@ -42,7 +44,7 @@ export function PlanStep({ plan, onPick, onNext }) {
       <h2 className="rs-h2">Choose your package</h2>
       <p className="rs-p">Pick a package to see what&apos;s included. Every package includes a RADR Curated Playlist placement.</p>
 
-      <div className="sp-pkgs" role="radiogroup" aria-label="Spotlight package" onKeyDown={onKeyDown}>
+      <div className="sp-pkgs" role="radiogroup" aria-label="Spotlight package" onKeyDown={onKeyDown} {...swipe}>
         {PACKAGES.map((p, i) => {
           const picked = plan === p.id;
           return (
@@ -66,6 +68,13 @@ export function PlanStep({ plan, onPick, onNext }) {
             </button>
           );
         })}
+      </div>
+
+      <div className="sp-swipe" aria-hidden="true">
+        <span className="rs-dots">
+          {PACKAGES.map((p) => <span key={p.id} className={`rs-dot${plan === p.id ? " rs-dot--on" : ""}`} />)}
+        </span>
+        <span className="rs-hint">Swipe to compare packages</span>
       </div>
 
       <div className="sp-incl" aria-live="polite">

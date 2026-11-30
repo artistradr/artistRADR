@@ -526,3 +526,5 @@ The editor approved merging all three into `main`. This replaces the branch info
 Search cannot go out in a build from `main` without the Spotlight page, so do the steps above first.
 
 **Still open:** the team email does not show the package or amount; the menu still says "Submit Spotlight Consideration"; the three merged branches are still on GitHub (ask before deleting). The repo showed as **public** on 2026-11-30 although this file says private: confirm that is intended (see the git history warnings in plan section 4).
+
+**Update (2026-11-30):** on phones and tablets (900px and narrower) the Spotlight package cards are now a swipe row (`src/pages/Toolkit/useSwipeCards.js`). The card swiped to the middle is selected and the offers below follow it. Committed directly to `main` at the editor's request (no unmerged branches at the time). Tested with simulated touch in a desktop browser engine, not on a real phone. Not uploaded.

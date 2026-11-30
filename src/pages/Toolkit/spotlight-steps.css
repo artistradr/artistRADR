@@ -38,8 +38,17 @@
 .sp-sum-total span:last-child { font-family: var(--rs-font-display); font-size: 1.2rem; }
 
 @media (prefers-reduced-motion: reduce) { .sp-pkg, .sp-pkg:hover { transition: none; transform: none; } .sp-incl-body { animation: none; } }
+/* Dots and hint under the swipe row. Phones and tablets only. */
+.sp-swipe { display: none; }
+
+/* Phones and tablets: one row to swipe through, with the next card peeking in.
+   The side padding lets the first and last cards sit in the middle too, and the
+   top and bottom padding stops the badge and shadow being cut off. */
 @media (max-width: 900px) {
-  .sp-pkgs { grid-template-columns: minmax(0, 1fr); }
-  .sp-pkg-blurb { min-height: 0; }
+  .sp-pkgs { --sp-card: min(74vw, 300px); position: relative; display: flex; gap: 12px; margin: 0 calc(-1 * var(--rs-gutter)) 4px; padding: 16px calc(50% + var(--rs-gutter) - var(--sp-card) / 2) 18px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .sp-pkgs::-webkit-scrollbar { display: none; }
+  .sp-pkg { flex: 0 0 var(--sp-card); scroll-snap-align: center; scroll-snap-stop: always; }
+  .sp-pkg:hover { transform: none; }
+  .sp-swipe { display: flex; flex-direction: column; align-items: center; gap: 4px; margin-bottom: 16px; }
   .sp-pkg-list { grid-template-columns: minmax(0, 1fr); }
 }
