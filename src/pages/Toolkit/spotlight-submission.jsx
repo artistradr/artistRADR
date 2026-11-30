@@ -8,6 +8,7 @@ import routes from "routes";
 import StageHeader from "pages/Auth/StageHeader";
 import "pages/Auth/AuthLayout.css"; // step dots and back arrow (the sign-up step style)
 import SpotlightMasthead from "./SpotlightMasthead";
+import { SpotlightHowItWorks, SpotlightSidePanel } from "./SpotlightInfo";
 import { PlanStep, DetailsStep, PayStep } from "./spotlight-steps";
 import {
   EMPTY, validate, hasProgress, loadDraft, saveDraft,
@@ -201,15 +202,15 @@ export default function SpotlightSubmissionPage() {
       <SpotlightMasthead step={step} total={3} done={result === "paid"} />
 
       <div className="sp-wrap sp-body">
-        <div className="sp-card">{card}</div>
+        <div>
+          <SpotlightHowItWorks />
+          <div className="sp-card">{card}</div>
+        </div>
 
         <div>
-          <div className="sp-card" style={{ padding: "24px", marginBottom: "16px" }}>
-            <div className="sp-side-title">What happens next</div>
-            <p className="sp-side-text">Pick a package, add your details and pay securely. Your progress is saved as you go. Once payment is confirmed, our team reviews your submission and replies by email.</p>
-          </div>
+          <SpotlightSidePanel step={step} done={result === "paid"} user={user} />
           {user && mine.length > 0 && (
-            <div className="sp-card" style={{ padding: "24px" }}>
+            <div className="sp-card" style={{ padding: "24px", marginTop: "16px" }}>
               <div className="sp-side-title">Your submissions</div>
               {mine.map((s) => {
                 const [label, color] = STATUS[s.status] || [s.status, "#555"];
