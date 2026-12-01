@@ -9,9 +9,12 @@ import Breadcrumbs from "components/Breadcrumbs";
 import AccountSidebar from "components/AccountSidebar";
 import "./Profile.css";
 
-// Where the "Open RADR Studio" button points. Set VITE_STUDIO_URL in .env for
-// local testing (e.g. http://localhost:5174); production defaults to the subdomain.
-const STUDIO_URL = import.meta.env.VITE_STUDIO_URL || "https://studio.artistradr.com";
+// Where the "Open RADR Studio" button points. A production build always uses the
+// real subdomain. VITE_STUDIO_URL in .env is only read by `npm run dev`, so a
+// local test value can never end up inside a deployed build.
+const STUDIO_URL = import.meta.env.DEV
+  ? import.meta.env.VITE_STUDIO_URL || "http://127.0.0.1:5174"
+  : "https://studio.artistradr.com";
 
 export default function Profile() {
   const { user, userRole, roleError } = useSupabaseAuth();
