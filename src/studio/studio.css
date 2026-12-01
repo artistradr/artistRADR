@@ -1,4 +1,9 @@
 /* src/studio/studio.css */
+/* NOTE: the public site's design system (src/styles/radr-system.css) also uses the "rs-"
+   prefix and is loaded globally. Two class names exist in both files: .rs-card and
+   .rs-user. Those two Studio rules are scoped under .rs-root (higher specificity) and set
+   every property the design system sets, so the Studio keeps its dark look. When adding
+   Studio classes, check radr-system.css first, or give them a "studio-" prefix. */
 .rs-root {
   --rs-bg: #0e0e0e;
   --rs-panel: #151515;
@@ -79,9 +84,15 @@
   color: var(--rs-accent);
 }
 
-.rs-user {
+/* Scoped: .rs-user also exists in radr-system.css (a green "signed in" box). */
+.rs-root .rs-user {
+  display: block;
+  margin: 0;
   padding: 14px 16px;
+  border: none;
   border-top: 1px solid var(--rs-border);
+  border-radius: 0;
+  background: none;
   font-size: 12px;
   color: var(--rs-muted);
 }
@@ -195,7 +206,8 @@
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
   gap: 16px;
 }
-.rs-card {
+/* Scoped: .rs-card also exists in radr-system.css (a white page card). */
+.rs-root .rs-card {
   display: block;
   padding: 20px;
   background: var(--rs-panel);
@@ -205,7 +217,7 @@
   text-decoration: none;
   transition: border-color 0.15s, transform 0.15s;
 }
-.rs-card:hover {
+.rs-root .rs-card:hover {
   border-color: rgba(255, 255, 255, 0.22);
   transform: translateY(-1px);
 }
