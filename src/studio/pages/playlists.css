@@ -1,10 +1,16 @@
 /* src/studio/pages/playlists.css */
 /* Uses the --rs-* variables defined on .rs-root in studio.css */
 
-.rs-btn {
+/* The public site's design system (src/styles/radr-system.css) also defines .rs-btn, as a
+   full-width red button, and loads after this file. Studio buttons are scoped under .rs-root
+   and set every property the design system sets, so the two cannot mix. */
+.rs-root .rs-btn {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
+  box-sizing: border-box;
+  width: auto;
   padding: 10px 18px;
   border-radius: 9px;
   border: 1px solid var(--rs-border);
@@ -13,24 +19,45 @@
   font: inherit;
   font-size: 13px;
   font-weight: 600;
-  cursor: pointer;
+  letter-spacing: normal;
+  line-height: 1.25;
+  text-align: center;
   text-decoration: none;
+  cursor: pointer;
+  box-shadow: none;
+  transform: none;
 }
-.rs-btn:hover:not(:disabled) {
+.rs-root .rs-btn:hover:not(:disabled) {
   background: var(--rs-panel-2);
+  color: var(--rs-text);
+  box-shadow: none;
+  transform: none;
 }
-.rs-btn:disabled {
+.rs-root .rs-btn:active:not(:disabled) {
+  box-shadow: none;
+  transform: none;
+}
+.rs-root .rs-btn:disabled {
   opacity: 0.5;
   cursor: not-allowed;
 }
-.rs-btn.primary {
+.rs-root .rs-btn.primary {
   background: var(--rs-accent);
   border-color: var(--rs-accent);
   color: #fff;
 }
-.rs-btn.primary:hover:not(:disabled) {
+.rs-root .rs-btn.primary:hover:not(:disabled) {
   background: var(--rs-accent);
+  color: #fff;
   filter: brightness(1.08);
+}
+.rs-root .rs-btn.danger {
+  color: #ff8d8d;
+  border-color: rgba(255, 90, 90, 0.45);
+}
+.rs-root .rs-btn.danger:hover:not(:disabled) {
+  background: rgba(255, 90, 90, 0.12);
+  color: #ff8d8d;
 }
 
 .rs-alert {

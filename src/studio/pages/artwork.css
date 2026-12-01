@@ -1,0 +1,237 @@
+/* src/studio/pages/artwork.css */
+/* Top 10 Generator and Artwork library. Uses the --rs-* variables from studio.css. */
+
+/* ── Top 10 Generator ─────────────────────── */
+.t10 {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 420px);
+  gap: 24px;
+  align-items: start;
+}
+.t10-in {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #444;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+.t10-in:focus {
+  outline: none;
+  border-color: var(--rs-accent);
+}
+.t10-block {
+  margin-bottom: 10px;
+}
+.t10-grid2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.t10-actions {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.t10-msg {
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--rs-border);
+  border-radius: 8px;
+  background: var(--rs-panel-2);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.t10 .rs-signout.t10-primary,
+.t10 .rs-signout.on {
+  background: var(--rs-accent);
+  border-color: var(--rs-accent);
+  color: #fff;
+}
+.t10 .rs-signout:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.t10 .rs-signout.t10-primary:disabled {
+  opacity: 0.6;
+}
+
+.t10-tracks {
+  margin: 14px 0 0;
+}
+.t10-tracks > summary {
+  padding: 10px 0;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  color: var(--rs-muted);
+}
+.t10-row {
+  display: grid;
+  grid-template-columns: 26px 1.2fr 1fr 1fr 74px;
+  grid-template-areas: "n title artist cover file";
+  gap: 6px;
+  align-items: center;
+  margin-bottom: 6px;
+}
+.t10-n { grid-area: n; color: #ff5a1f; }
+.t10-title { grid-area: title; }
+.t10-artist { grid-area: artist; }
+.t10-cover { grid-area: cover; }
+.t10-file { grid-area: file; text-align: center; cursor: pointer; }
+.t10-json {
+  height: 90px;
+  margin-bottom: 8px;
+}
+
+.t10-tabs { display: none; }
+.t10-label {
+  margin: 0 0 6px;
+  font-size: 12px;
+  opacity: 0.6;
+}
+.t10-pane + .t10-pane .t10-label {
+  margin-top: 14px;
+}
+.t10-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid #444;
+}
+.t10-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+.t10-hint {
+  margin: 8px 0 0;
+  font-size: 12px;
+  opacity: 0.6;
+}
+.t10-hint--phone { display: none; }
+
+@media (max-width: 900px) {
+  .t10 {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+  .t10-in {
+    min-height: 44px;
+    padding: 10px 12px;
+    font-size: 16px;
+  }
+  .t10-json { min-height: 110px; }
+  .t10-row {
+    grid-template-columns: 30px minmax(0, 1fr) auto;
+    grid-template-areas:
+      "n title title"
+      ". artist artist"
+      ". cover file";
+    gap: 8px;
+    margin: 0;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--rs-border);
+  }
+  .t10-n { align-self: center; font-size: 16px; }
+  .t10-file {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: auto;
+    min-width: 84px;
+  }
+
+  /* One preview at a time, switched with the Dark / Light tabs. */
+  .t10-tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .t10-tabs .rs-signout { flex: 1; }
+  .t10-pane--off { display: none; }
+  .t10-label { display: none; }
+  .t10-preview { scroll-margin-top: 68px; }
+
+  /* Actions stay in reach while the preview is on screen. */
+  .t10-bar {
+    position: sticky;
+    bottom: 0;
+    z-index: 5;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin: 14px -16px 0;
+    padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--rs-border);
+    background: rgba(14, 14, 14, 0.94);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+  }
+  .t10-hint--phone { display: block; }
+}
+@media (max-width: 600px) {
+  .t10-stack { grid-template-columns: 1fr; }
+}
+
+/* ── Artwork library ──────────────────────── */
+.al-row {
+  display: grid;
+  grid-template-columns: 150px 150px minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+  margin-bottom: 24px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid #333;
+}
+.al-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid #444;
+}
+.al-ph {
+  aspect-ratio: 1080 / 1350;
+  border: 1px solid #444;
+  opacity: 0.4;
+}
+.al-meta {
+  margin: 2px 0 10px;
+  font-size: 12px;
+  opacity: 0.6;
+}
+.al-cap {
+  box-sizing: border-box;
+  width: 100%;
+  height: 150px;
+  padding: 8px;
+  border: 1px solid #444;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 12px;
+}
+.al-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+.al-filter {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+@media (max-width: 700px) {
+  .al-row { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .al-body { grid-column: 1 / -1; }
+  .al-cap { height: 190px; font-size: 16px; }
+  .al-btns { display: grid; grid-template-columns: 1fr 1fr; }
+  .al-filter .rs-signout { flex: 1; }
+}

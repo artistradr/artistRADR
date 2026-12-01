@@ -1,0 +1,136 @@
+/* src/studio/studio-mobile.css */
+/* Phone and tablet layout for the whole Studio shell and shared pieces.
+   Page-specific phone rules live next to the page (artwork.css, campaigns.css, ...).
+   Everything is scoped under .rs-root so it cannot leak onto the public site. */
+
+/* The top bar's title (hidden on desktop together with the bar). */
+.rs-topbar-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.2;
+}
+.rs-topbar-brand {
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: var(--rs-muted);
+}
+.rs-topbar-section {
+  overflow: hidden;
+  font-size: 15px;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 900px) {
+  /* The page can never scroll sideways. clip (not hidden) keeps the sticky top bar working. */
+  .rs-root .rs-main { overflow-x: clip; }
+  .rs-root .rs-content {
+    padding: 20px 16px calc(56px + env(safe-area-inset-bottom));
+    overflow-wrap: anywhere;
+  }
+  .rs-root .rs-content table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  /* Top bar */
+  .rs-root .rs-topbar {
+    min-height: 56px;
+    padding: max(8px, env(safe-area-inset-top)) 12px 8px 8px;
+  }
+  .rs-root .rs-menu-btn {
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border-radius: 10px;
+  }
+  .rs-root .rs-menu-btn:active { background: var(--rs-panel-2); }
+
+  /* Menu drawer: closed means out of the tab order too. */
+  .rs-root .rs-sidebar {
+    inset: 0 auto auto 0;
+    width: min(86vw, 300px);
+    height: 100%;
+    height: 100dvh;
+    visibility: hidden;
+    overscroll-behavior: contain;
+    transition: transform 0.22s ease, visibility 0s linear 0.22s;
+  }
+  .rs-root .rs-sidebar.open {
+    visibility: visible;
+    box-shadow: 0 0 48px rgba(0, 0, 0, 0.6);
+    transition: transform 0.22s ease, visibility 0s;
+  }
+  .rs-root .rs-brand { padding-top: max(22px, env(safe-area-inset-top)); }
+  .rs-root .rs-nav-link { min-height: 44px; padding: 12px; }
+  .rs-root .rs-user { padding-bottom: calc(14px + env(safe-area-inset-bottom)); }
+
+  /* Type and panels */
+  .rs-root .rs-h1 { font-size: 24px; }
+  .rs-root .rs-sub { margin-bottom: 22px; font-size: 14px; }
+  .rs-root .rs-panel { padding: 16px; }
+
+  /* Touch targets: at least 44px tall. */
+  .rs-root .rs-btn,
+  .rs-root .rs-signout { min-height: 44px; }
+  .rs-root .rs-btn { padding: 11px 16px; }
+  .rs-root .rs-signout { padding: 10px 14px; font-size: 13px; }
+
+  /* 16px text in fields stops iPhones zooming the page when a field is tapped. */
+  .rs-root input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="range"]),
+  .rs-root select,
+  .rs-root textarea {
+    font-size: 16px !important;
+  }
+  .rs-root input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="range"]),
+  .rs-root select {
+    min-height: 44px;
+  }
+  .rs-root input[type="checkbox"],
+  .rs-root input[type="radio"] { width: 20px; height: 20px; }
+
+  /* Drag handle in the playlist draft: a finger-sized grip. */
+  .rs-root li button[aria-label^="Drag"] { min-width: 44px; min-height: 44px; }
+
+  /* Rows of search results, tracks and similar */
+  .rs-root .rs-pl { padding: 14px; }
+  .rs-root .rs-pl-right { width: 100%; }
+  .rs-root .rs-pl-right .rs-btn { flex: 1 1 auto; }
+  .rs-root .rc-toolbar { align-items: stretch; }
+}
+
+@media (max-width: 600px) {
+  .rs-root .rs-grid { grid-template-columns: 1fr; gap: 12px; }
+  .rs-root .rs-card { padding: 16px; }
+  .rs-root .rs-flow { gap: 6px; font-size: 12px; }
+  .rs-root .rs-flow span { padding: 6px 10px; }
+
+  /* Rows that were built as one line wrap instead of overflowing. */
+  .rs-root .rs-content [style*="display: flex"] { flex-wrap: wrap; }
+
+  /* Campaigns */
+  .rs-root .rc-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .rs-root .rc-kpi { padding: 14px; }
+  .rs-root .rc-kpi-value { font-size: 24px; }
+  .rs-root .rc-tabs {
+    flex-wrap: nowrap;
+    margin: 0 -16px;
+    padding: 0 16px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .rs-root .rc-tabs::-webkit-scrollbar { display: none; }
+  .rs-root .rc-tab { flex: 0 0 auto; min-height: 44px; white-space: nowrap; }
+  .rs-root .rc-actions { align-items: stretch; }
+  .rs-root .rc-field,
+  .rs-root .rc-field.grow { flex: 1 1 100%; min-width: 0; }
+  .rs-root .rc-field .rc-input { width: 100%; }
+  .rs-root .rc-actions .rs-btn { flex: 1 1 auto; }
+  .rs-root .cpp-list { max-height: 50vh; }
+}
